@@ -4,6 +4,7 @@ import { PROFILE } from "@/data/portfolio";
 
 const NAV_LINKS = [
   { label: "Home", href: "#home" },
+  { label: "Security", href: "#security" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Credentials", href: "#credentials" },

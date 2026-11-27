@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { StorySection } from "@/components/StorySection";
+import { SecuritySection } from "@/components/SecuritySection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { CredentialsSection } from "@/components/CredentialsSection";
@@ -31,11 +32,14 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="relative min-h-screen bg-background text-foreground">
+      <div aria-hidden="true" className="site-pattern pointer-events-none fixed inset-0 z-0" />
+      <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-0 h-40 bg-gradient-to-b from-primary/5 to-transparent animate-scan" />
       <Navbar />
-      <main>
+      <main className="relative z-10">
         <HeroSection />
         <StorySection />
+        <SecuritySection />
         <ExperienceSection />
         <ProjectsSection />
         <CredentialsSection />
