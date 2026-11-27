@@ -32,29 +32,7 @@ export function ExperienceSection() {
           </a>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[260px_minmax(0,1fr)_300px]">
-          {/* Casual portrait on the opposite side */}
-          <motion.aside
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.6 }}
-            className="lg:sticky lg:top-24 lg:self-start"
-          >
-            <div className="overflow-hidden rounded-2xl border border-border bg-card">
-              <img
-                src={ASSETS.patioPortrait}
-                alt="Bright Eduful relaxing on a patio in a green quarter-zip"
-                loading="lazy"
-                className="h-80 w-full object-cover object-top lg:h-[420px]"
-              />
-              <div className="p-5">
-                <p className="font-mono text-xs tracking-[0.15em] uppercase text-primary">Off the clock</p>
-                <p className="mt-1 text-xs text-muted-foreground">Building, learning, and staying curious.</p>
-              </div>
-            </div>
-          </motion.aside>
-
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
           {/* Experience list */}
           <div className="space-y-4">
             {EXPERIENCES.map((exp, idx) => (
@@ -112,24 +90,8 @@ export function ExperienceSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.6 }}
-            className="flex flex-col gap-6"
+            className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start"
           >
-            <div className="overflow-hidden rounded-2xl border border-border bg-card">
-              <img
-                src={ASSETS.aboutPortrait}
-                alt="Bright Eduful in tailored navy blazer"
-                className="h-80 w-full object-cover object-top"
-              />
-              <div className="p-5">
-                <p className="font-heading text-base font-bold text-foreground">
-                  {PROFILE.name}
-                </p>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {PROFILE.location} · Co-Founder, Synthxos
-                </p>
-              </div>
-            </div>
-
             <div className="rounded-2xl border border-border bg-card/80 p-6">
               <div className="flex items-center gap-2 text-primary">
                 <GraduationCap className="h-5 w-5" />
