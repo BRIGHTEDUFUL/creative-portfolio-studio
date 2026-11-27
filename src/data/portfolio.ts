@@ -59,6 +59,17 @@ export const EXPERIENCES = [
     ],
   },
   {
+    role: "Security & Network Intern",
+    company: "Ghana Air Force Headquarters",
+    period: "Internship",
+    summary:
+      "Completed a security and networking internship at Ghana Air Force Headquarters, gaining experience in a security-sensitive environment.",
+    highlights: [
+      "Internship focused on security and networking",
+      "Operational details withheld to respect confidentiality",
+    ],
+  },
+  {
     role: "SOC Analyst Job Simulation",
     company: "Commonwealth Bank",
     period: "Sep 2024 – Oct 2024",
@@ -100,7 +111,7 @@ export const PROJECTS = [
     category: "Security Training Platform",
     description:
       "Developed the entire Capture The Flag system solo for ACS, a telecommunications company, as a university project — the platform, the challenges, and everything running behind them, built from the ground up.",
-    stack: ["Solo Build", "CTF Platform", "Telecom"],
+    stack: ["Solo Build", "CTF Platform", "GCTU"],
     icon: "Flag",
     featured: true,
   },
