@@ -1,4 +1,4 @@
-import heroStudioAsset from "@/assets/bright-hero-studio.png.asset.json";
+import heroStudioAsset from "@/assets/bright-hero-studio-dark.png.asset.json";
 import portraitAsset from "@/assets/bright-portrait.png.asset.json";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import az900Asset from "@/assets/az900-cert.pdf.asset.json";
