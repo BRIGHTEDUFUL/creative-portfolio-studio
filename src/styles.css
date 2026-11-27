@@ -218,3 +218,40 @@
 .animate-marquee:hover {
   animation-play-state: paused;
 }
+
+@utility hero-grid {
+  background-image:
+    linear-gradient(oklch(0.38 0.03 45 / 14%) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.38 0.03 45 / 14%) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 60% 45%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 60% 45%, #000 20%, transparent 75%);
+}
+
+@utility text-ember {
+  background: linear-gradient(100deg, var(--foreground) 0%, var(--primary) 55%, oklch(0.8 0.13 60) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility arch-frame {
+  border-radius: 999px 999px 2rem 2rem;
+  padding: 1px;
+  background: linear-gradient(180deg, oklch(0.72 0.17 45 / 85%), oklch(0.38 0.03 45 / 30%) 55%, transparent);
+  box-shadow: 0 30px 120px -20px oklch(0.6 0.17 42 / 45%);
+}
+
+@utility arch-inner {
+  border-radius: 999px 999px calc(2rem - 1px) calc(2rem - 1px);
+  overflow: hidden;
+  background: var(--card);
+}
+
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@utility animate-float {
+  animation: hero-float 6s ease-in-out infinite;
+}

@@ -38,131 +38,118 @@ export function HeroSection() {
         className="hero-spotlight pointer-events-none absolute inset-0 scale-110"
       />
 
-      {/* Main editorial hero stage */}
-      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-end px-4 pt-6 sm:px-8">
-        {/* Subtle eyebrow */}
-        <motion.a
-          href={PROFILE.synthxosUrl}
-          target="_blank"
-          rel="noreferrer"
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="glass-pill relative z-20 mb-2 inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-mono text-[11px] tracking-[0.16em] uppercase text-primary transition-colors hover:border-primary/70"
-        >
-          Co-Founder at Synthxos
-          <ArrowUpRight className="h-3.5 w-3.5" />
-        </motion.a>
+      <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
 
-        {/* Monumental layered typography + commanding studio portrait */}
-        <div className="relative flex w-full flex-1 flex-col items-center justify-end">
-          {/* Arched cinematic display name framing the portrait */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-none relative z-0 -mb-24 w-full max-w-[920px] select-none sm:-mb-36 lg:-mb-44"
+      <div className="relative mx-auto grid w-full max-w-7xl flex-1 items-center gap-12 px-5 pt-10 pb-10 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8 lg:pt-6">
+        {/* Copy column */}
+        <div className="relative z-20 order-2 flex flex-col items-center text-center lg:order-1 lg:items-start lg:text-left">
+          <motion.a
+            href={PROFILE.synthxosUrl}
+            target="_blank"
+            rel="noreferrer"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="glass-pill inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-mono text-[11px] tracking-[0.16em] uppercase text-primary transition-colors hover:border-primary/70"
           >
-            <h1 className="sr-only">
-              {PROFILE.firstName} {PROFILE.lastName}
-            </h1>
-            <svg
-              viewBox="0 0 1000 320"
-              aria-hidden="true"
-              className="h-auto w-full overflow-visible"
-            >
-              <defs>
-                <path
-                  id="hero-name-arc"
-                  d="M 65,300 A 455,250 0 0,1 935,300"
-                  fill="none"
-                />
-                <linearGradient id="hero-name-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="var(--foreground)" stopOpacity="0.32" />
-                  <stop offset="28%" stopColor="var(--foreground)" stopOpacity="0.92" />
-                  <stop offset="50%" stopColor="var(--primary)" stopOpacity="1" />
-                  <stop offset="72%" stopColor="var(--foreground)" stopOpacity="0.92" />
-                  <stop offset="100%" stopColor="var(--foreground)" stopOpacity="0.32" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M 115,310 A 410,218 0 0,1 885,310"
-                fill="none"
-                stroke="var(--primary)"
-                strokeOpacity="0.22"
-                strokeWidth="1.25"
-              />
-              <text
-                fill="url(#hero-name-grad)"
-                className="font-display text-[118px] tracking-[0.07em]"
-              >
-                <textPath
-                  href="#hero-name-arc"
-                  startOffset="50%"
-                  textAnchor="middle"
-                >
-                  {PROFILE.firstName} {PROFILE.lastName}
-                </textPath>
-              </text>
-            </svg>
-          </motion.div>
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+            </span>
+            Co-Founder at Synthxos
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </motion.a>
 
-          {/* Seamlessly integrated studio portrait nested inside the arch */}
-          <motion.div
+          <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-[300px] sm:w-[390px] lg:w-[460px]"
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-6 font-display text-[22vw] leading-[0.82] tracking-[0.02em] sm:text-[9rem] lg:text-[10.5rem]"
           >
-            <div className="relative">
+            <span className="block text-foreground">{PROFILE.firstName}</span>
+            <span className="text-ember block">{PROFILE.lastName}</span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.7, delay: 0.25 }}
+            className="mt-5 font-mono text-xs tracking-[0.2em] uppercase text-muted-foreground"
+          >
+            Cybersecurity Analyst <span className="text-primary">/</span> Founder{" "}
+            <span className="text-primary">/</span> {PROFILE.location}
+          </motion.p>
+
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.3 }}
+            className="mt-5 max-w-lg text-base leading-relaxed text-foreground/75 lg:text-lg"
+          >
+            {PROFILE.tagline}
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.4 }}
+            className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+          >
+            <a
+              href="#contact"
+              className="cta-glow inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-3.5 text-sm font-semibold text-background transition-transform duration-200 hover:scale-[1.03]"
+            >
+              Book a free call
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+            <a
+              href={ASSETS.resumePdf}
+              target="_blank"
+              rel="noreferrer"
+              className="glass-pill inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-sm font-medium text-foreground transition-colors hover:border-primary/60 hover:text-primary"
+            >
+              <FileDown className="h-4 w-4 text-primary" />
+              Resume
+            </a>
+          </motion.div>
+        </div>
+
+        {/* Portrait column */}
+        <motion.div
+          initial={{ opacity: 0, y: 30, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 1, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="relative z-10 order-1 mx-auto w-[78%] max-w-[420px] lg:order-2 lg:w-full"
+        >
+          <div className="arch-frame">
+            <div className="arch-inner">
               <img
                 src={ASSETS.heroPortrait}
-                alt="Bright Eduful studio portrait"
-                className="portrait-feather h-[380px] w-full object-cover object-top mix-blend-lighten contrast-105 sm:h-[470px] lg:h-[540px]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background via-background/80 to-transparent"
+                alt="Bright Eduful in a tailored navy blazer"
+                className="aspect-[4/5] w-full object-cover object-[50%_20%]"
+                fetchPriority="high"
               />
             </div>
-          </motion.div>
-
-          {/* Left editorial copy + Right glowing CTA flanking the portrait */}
-          <div className="relative z-20 -mt-6 grid w-full max-w-6xl grid-cols-1 items-center gap-5 pb-4 lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-12 lg:mt-0 lg:grid-cols-2 lg:pb-0">
-            <motion.p
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.7, delay: 0.3 }}
-              className="pointer-events-auto mx-auto max-w-md text-center text-sm leading-relaxed text-foreground/80 lg:mx-0 lg:max-w-[270px] lg:text-left lg:text-[15px]"
-            >
-              {PROFILE.tagline}
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.7, delay: 0.35 }}
-              className="pointer-events-auto flex flex-wrap items-center justify-center gap-3 lg:justify-end"
-            >
-              <a
-                href="#contact"
-                className="cta-glow inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-3.5 text-sm font-semibold text-background transition-transform duration-200 hover:scale-[1.03]"
-              >
-                Book a free call
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-              <a
-                href={ASSETS.resumePdf}
-                target="_blank"
-                rel="noreferrer"
-                className="glass-pill inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-sm font-medium text-foreground transition-colors hover:border-primary/60 hover:text-primary"
-              >
-                <FileDown className="h-4 w-4 text-primary" />
-                Resume
-              </a>
-            </motion.div>
           </div>
-        </div>
+
+          <div className="glass-pill animate-float absolute -left-6 bottom-16 hidden items-center gap-3 rounded-2xl px-4 py-3 sm:flex lg:-left-12">
+            <ShieldAlert className="h-5 w-5 text-primary" />
+            <div className="text-left">
+              <p className="text-xs font-semibold text-foreground">Threat Analysis</p>
+              <p className="font-mono text-[10px] text-muted-foreground">SOC · SIEM · IR</p>
+            </div>
+          </div>
+          <div
+            className="glass-pill animate-float absolute -right-4 top-24 hidden items-center gap-3 rounded-2xl px-4 py-3 sm:flex lg:-right-8"
+            style={{ animationDelay: "1.5s" }}
+          >
+            <Sparkles className="h-5 w-5 text-primary" />
+            <div className="text-left">
+              <p className="text-xs font-semibold text-foreground">Synthxos</p>
+              <p className="font-mono text-[10px] text-muted-foreground">Co-Founder</p>
+            </div>
+          </div>
+        </motion.div>
       </div>
 
       {/* Bottom capability pills marquee */}
