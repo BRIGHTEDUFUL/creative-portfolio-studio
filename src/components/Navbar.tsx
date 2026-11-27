@@ -1,84 +1,93 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
+import { Button } from "@/components/ui/button";
 
 const NAV_LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "Security", href: "#security" },
+  { label: "Expertise", href: "#security" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Credentials", href: "#credentials" },
+  { label: "About", href: "#story" },
 ] as const;
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
-
+  useEffect(() => {
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, []);
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 py-4 sm:px-8">
-      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 md:flex md:items-center md:justify-between">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/90 backdrop-blur-xl">
+      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <a
           href="#home"
-          className="font-heading truncate text-sm font-bold tracking-[0.18em] uppercase text-foreground transition-opacity hover:opacity-80"
+          onClick={() => setOpen(false)}
+          className="shrink-0 font-heading text-sm font-bold uppercase text-foreground"
         >
           <span className="italic">{PROFILE.firstName}</span>{" "}
           <span className="font-normal text-muted-foreground">{PROFILE.lastName}</span>
+          <span className="text-primary">.</span>
         </a>
-
-        <nav
-          aria-label="Primary"
-          className="glass-pill hidden items-center gap-1 rounded-full px-2 py-1.5 md:flex"
-        >
+        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map((item) => (
-            <a
+            <Button
               key={item.href}
-              href={item.href}
-              className="rounded-full px-4 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary/80 hover:text-foreground"
+              asChild
+              variant="ghost"
+              size="sm"
+              className="text-muted-foreground"
             >
-              {item.label}
-            </a>
+              <a href={item.href}>{item.label}</a>
+            </Button>
           ))}
         </nav>
-
-        <div className="flex shrink-0 items-center gap-2">
-          <a
-            href="#contact"
-            className="glass-pill hidden items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary/60 hover:text-primary md:inline-flex"
-          >
-            Get in Touch
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
-          <button
-            type="button"
+        <div className="flex items-center gap-2">
+          <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex">
+            <a href="#contact">
+              Get in touch <ArrowUpRight />
+            </a>
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
             aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
             onClick={() => setOpen((v) => !v)}
-            className="glass-pill grid h-10 w-10 place-items-center rounded-full text-foreground md:hidden"
+            className="lg:hidden"
           >
-            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
+            {open ? <X /> : <Menu />}
+          </Button>
         </div>
       </div>
-
       {open && (
-        <div className="glass-pill mx-auto mt-3 flex max-w-6xl flex-col gap-1 rounded-2xl p-3 md:hidden">
+        <nav
+          id="mobile-navigation"
+          aria-label="Mobile"
+          className="border-t border-border bg-background px-5 pb-5 pt-3 lg:hidden"
+        >
           {NAV_LINKS.map((item) => (
-            <a
+            <Button
               key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className="rounded-xl px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+              asChild
+              variant="ghost"
+              className="flex h-12 w-full justify-start"
             >
-              {item.label}
-            </a>
+              <a href={item.href} onClick={() => setOpen(false)}>
+                {item.label}
+              </a>
+            </Button>
           ))}
-          <a
-            href="#contact"
-            onClick={() => setOpen(false)}
-            className="mt-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground"
-          >
-            Get in Touch
-            <ArrowUpRight className="h-4 w-4" />
-          </a>
-        </div>
+          <Button asChild className="mt-3 h-11 w-full">
+            <a href="#contact" onClick={() => setOpen(false)}>
+              Get in touch <ArrowUpRight />
+            </a>
+          </Button>
+        </nav>
       )}
     </header>
   );

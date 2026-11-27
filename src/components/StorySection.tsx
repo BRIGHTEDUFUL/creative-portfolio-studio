@@ -20,7 +20,7 @@ const CHAPTERS = [
     alt: "Bright Eduful in a tailored navy blazer",
     caption: "Co-Founder, Synthxos",
     paragraphs: [
-      "Simulations with Commonwealth Bank and JPMorgan Chase showed me how real organisations hunt threats and recover from incidents. I wanted to build products that start secure, instead of patching them later.",
+      "Professional training with Commonwealth Bank and JPMorgan Chase strengthened my understanding of threat hunting and incident response. I wanted to build products that start secure, instead of patching them later.",
       "So I co-founded Synthxos: a studio where product vision, clean engineering and a security-first mindset ship together, for teams who can't afford to get it wrong.",
     ],
   },
@@ -28,14 +28,14 @@ const CHAPTERS = [
 
 export function StorySection() {
   return (
-    <section id="story" className="relative py-24 sm:py-32">
+    <section id="story" className="relative border-t border-border/60 py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-20 text-center"
+          className="mb-14"
         >
           <p className="font-mono text-xs tracking-[0.2em] uppercase text-primary">My story</p>
           <h2 className="font-heading mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
@@ -43,26 +43,23 @@ export function StorySection() {
           </h2>
         </motion.div>
 
-        <div className="space-y-32 sm:space-y-48">
+        <div className="space-y-24 sm:space-y-32">
           {CHAPTERS.map((ch, i) => {
             const flip = i % 2 === 1;
             return (
-              <div
-                key={ch.kicker}
-                className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20"
-              >
+              <div key={ch.kicker} className="grid items-center gap-8 md:grid-cols-2 md:gap-16">
                 <motion.figure
-                  initial={{ opacity: 0, x: flip ? 60 : -60, scale: 0.96 }}
-                  whileInView={{ opacity: 1, x: 0, scale: 1 }}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                  className={`relative mx-auto w-full max-w-md ${flip ? "lg:order-2" : ""}`}
+                  className={`relative mx-auto w-full max-w-sm ${flip ? "md:order-2" : ""}`}
                 >
                   <div
                     aria-hidden="true"
-                    className={`absolute -inset-4 rounded-[2rem] border border-primary/25 ${flip ? "translate-x-4 translate-y-4" : "-translate-x-4 translate-y-4"}`}
+                    className={`absolute inset-0 rounded-lg border border-primary/30 ${flip ? "translate-x-3 translate-y-3" : "-translate-x-3 translate-y-3"}`}
                   />
-                  <div className="relative overflow-hidden rounded-[2rem] border border-border bg-card shadow-2xl">
+                  <div className="relative overflow-hidden rounded-lg border border-border bg-card">
                     <img
                       src={ch.image}
                       alt={ch.alt}
@@ -81,9 +78,11 @@ export function StorySection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.8, delay: 0.15 }}
-                  className={flip ? "lg:order-1" : ""}
+                  className={flip ? "md:order-1" : ""}
                 >
-                  <p className="font-mono text-xs tracking-[0.2em] uppercase text-primary">{ch.kicker}</p>
+                  <p className="font-mono text-xs tracking-[0.2em] uppercase text-primary">
+                    {ch.kicker}
+                  </p>
                   <h3 className="font-heading mt-3 text-2xl font-bold text-foreground sm:text-4xl">
                     {ch.title}
                   </h3>

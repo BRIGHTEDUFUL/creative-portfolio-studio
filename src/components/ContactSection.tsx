@@ -1,152 +1,78 @@
-import { useState, type FormEvent } from "react";
-import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, ArrowUpRight, Send } from "lucide-react";
-import { toast } from "sonner";
+import { Mail, Phone, MapPin, ArrowUpRight, ArrowUp } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
+import { Button } from "@/components/ui/button";
 
 export function ContactSection() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-
-  function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) {
-      toast.error("Please fill in your name, email, and message.");
-      return;
-    }
-    toast.success(`Thanks ${name.trim()} — your message is ready for Bright Eduful.`);
-    setName("");
-    setEmail("");
-    setMessage("");
-  }
-
   return (
-    <section id="contact" className="border-t border-border/50 py-24 px-4 sm:px-8">
+    <section id="contact" className="border-t border-border/60 px-5 pb-8 pt-16 sm:px-8 sm:pt-24">
       <div className="mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.6 }}
-          >
-            <p className="font-mono text-xs tracking-[0.2em] uppercase text-primary">
-              Start a Conversation
-            </p>
-            <h2 className="font-heading mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
-              Let’s build & secure what’s next.
+        <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+          <div>
+            <p className="font-mono text-xs uppercase text-primary">Get in touch</p>
+            <h2 className="mt-3 max-w-2xl font-heading text-3xl font-bold leading-tight text-foreground sm:text-5xl">
+              Let’s build & secure
+              <br />
+              what’s next.
             </h2>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-              Available for cybersecurity consulting, Synthxos partnerships, and security engineering
+            <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
+              For cybersecurity consulting, Synthxos partnerships, and security engineering
               collaborations.
             </p>
-
-            <div className="mt-8 space-y-4 text-sm">
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="flex items-center gap-3 text-foreground/90 transition-colors hover:text-primary"
-              >
-                <Mail className="h-4 w-4 text-primary" />
-                <span>{PROFILE.email}</span>
+            <Button
+              asChild
+              size="lg"
+              className="mt-7 h-12 bg-foreground text-background hover:bg-foreground/90"
+            >
+              <a href={`mailto:${PROFILE.email}`}>
+                Email Bright <ArrowUpRight />
               </a>
-              <a
-                href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}
-                className="flex items-center gap-3 text-foreground/90 transition-colors hover:text-primary"
-              >
-                <Phone className="h-4 w-4 text-primary" />
-                <span>{PROFILE.phone}</span>
-              </a>
-              <div className="flex items-center gap-3 text-muted-foreground">
-                <MapPin className="h-4 w-4 text-primary" />
-                <span>{PROFILE.location}</span>
-              </div>
+            </Button>
+          </div>
+          <div className="space-y-5 border-t border-border pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="flex items-start gap-3 text-sm text-foreground hover:text-primary"
+            >
+              <Mail className="h-5 w-5 shrink-0 text-primary" />
+              <span className="break-all">{PROFILE.email}</span>
+            </a>
+            <a
+              href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}
+              className="flex items-center gap-3 text-sm text-foreground hover:text-primary"
+            >
+              <Phone className="h-5 w-5 shrink-0 text-primary" />
+              {PROFILE.phone}
+            </a>
+            <p className="flex items-center gap-3 text-sm text-muted-foreground">
+              <MapPin className="h-5 w-5 shrink-0 text-primary" />
+              {PROFILE.location}
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Button asChild variant="outline" size="sm">
+                <a href={PROFILE.synthxosUrl} target="_blank" rel="noreferrer">
+                  Synthxos <ArrowUpRight />
+                </a>
+              </Button>
+              <Button asChild variant="outline" size="sm">
+                <a href={PROFILE.linkedin} target="_blank" rel="noreferrer">
+                  LinkedIn <ArrowUpRight />
+                </a>
+              </Button>
             </div>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href={PROFILE.synthxosUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="glass-pill inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary/60 hover:text-primary"
-              >
-                Synthxos
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href={PROFILE.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="glass-pill inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary/60 hover:text-primary"
-              >
-                LinkedIn
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-            </div>
-          </motion.div>
-
-          <motion.form
-            onSubmit={handleSubmit}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="rounded-2xl border border-border bg-card/85 p-6 sm:p-8"
-          >
-            <div className="space-y-4">
-              <div>
-                <label htmlFor="contact-name" className="block text-xs font-medium text-muted-foreground">
-                  Your Name
-                </label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Alex Mensah"
-                  className="mt-1.5 w-full rounded-xl border border-input bg-background/70 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none"
-                />
-              </div>
-              <div>
-                <label htmlFor="contact-email" className="block text-xs font-medium text-muted-foreground">
-                  Email Address
-                </label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="alex@company.com"
-                  className="mt-1.5 w-full rounded-xl border border-input bg-background/70 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none"
-                />
-              </div>
-              <div>
-                <label htmlFor="contact-message" className="block text-xs font-medium text-muted-foreground">
-                  Message
-                </label>
-                <textarea
-                  id="contact-message"
-                  rows={4}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell me about your project or security needs..."
-                  className="mt-1.5 w-full resize-none rounded-xl border border-input bg-background/70 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none"
-                />
-              </div>
-              <button
-                type="submit"
-                className="cta-glow inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold text-background transition-transform duration-200 hover:scale-[1.01]"
-              >
-                <Send className="h-4 w-4" />
-                Send Message
-              </button>
-            </div>
-          </motion.form>
+          </div>
         </div>
-
-        <footer className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-border/50 pt-8 text-xs text-muted-foreground sm:flex-row">
-          <p>© {new Date().getFullYear()} {PROFILE.name}. All rights reserved.</p>
-          <p className="font-mono">Co-Founder · Synthxos</p>
+        <footer className="mt-16 flex flex-col justify-between gap-4 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
+          <p>
+            © {new Date().getFullYear()} {PROFILE.name}. All rights reserved.
+          </p>
+          <div className="flex items-center justify-between gap-6">
+            <span>Cybersecurity Analyst · Co-Founder</span>
+            <Button asChild variant="ghost" size="icon">
+              <a href="#home" aria-label="Back to top" title="Back to top">
+                <ArrowUp />
+              </a>
+            </Button>
+          </div>
         </footer>
       </div>
     </section>

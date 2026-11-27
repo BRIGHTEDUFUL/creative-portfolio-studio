@@ -1,82 +1,69 @@
-import { motion } from "framer-motion";
-import { ArrowUpRight, GraduationCap, Shield } from "lucide-react";
-import { ASSETS, EXPERIENCES, PROFILE } from "@/data/portfolio";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import { EXPERIENCES, PROFILE } from "@/data/portfolio";
+import { Button } from "@/components/ui/button";
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="relative py-24 px-4 sm:px-8">
+    <section id="experience" className="border-t border-border/60 px-5 py-16 sm:px-8 sm:py-24">
       <div className="mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.6 }}
-          className="mb-14 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
-        >
+        <div className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-xs tracking-[0.2em] uppercase text-primary">
-              Leadership & Track Record
+            <p className="font-mono text-xs uppercase text-primary">
+              Leadership & professional experience
             </p>
-            <h2 className="font-heading mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
-              Synthxos & Experience
+            <h2 className="mt-3 font-heading text-3xl font-bold text-foreground sm:text-5xl">
+              Experience that matters
             </h2>
           </div>
-          <a
-            href={PROFILE.synthxosUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-opacity hover:opacity-80"
-          >
-            Visit synthxos.com
-            <ArrowUpRight className="h-4 w-4" />
-          </a>
-        </motion.div>
-
-        <div className="grid grid-cols-1 gap-8">
-          {/* Experience list */}
-          <div className="grid gap-4 md:grid-cols-2">
-            {EXPERIENCES.map((exp, idx) => (
-              <motion.article
-                key={exp.company}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="group rounded-2xl border border-border bg-card/80 p-6 transition-colors hover:border-primary/50"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <h3 className="font-heading text-xl font-bold text-foreground">{exp.role}</h3>
-                    <p className="mt-0.5 text-sm font-medium text-primary">
-                      {"url" in exp ? (
-                        <a
-                          href={exp.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 hover:underline"
-                        >
-                          {exp.company}
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </a>
-                      ) : (
-                        exp.company
-                      )}
-                    </p>
-                  </div>
-                  <span className="font-mono rounded-full border border-border bg-secondary/70 px-3 py-1 text-xs text-muted-foreground">
-                    {exp.period}
-                  </span>
-                </div>
+          <Button asChild variant="link" className="shrink-0 justify-start self-start px-0">
+            <a href={PROFILE.synthxosUrl} target="_blank" rel="noreferrer">
+              Visit Synthxos <ArrowUpRight />
+            </a>
+          </Button>
+        </div>
+        <div className="grid gap-5 md:grid-cols-2">
+          {EXPERIENCES.filter((exp) => exp.kind === "professional").map((exp) => (
+            <article
+              key={exp.company}
+              className={`min-w-0 rounded-lg border bg-card/85 p-6 sm:p-8 ${exp.company === "Ghana Air Force Headquarters" ? "border-primary/50" : "border-border"}`}
+            >
+              <div className="mb-6 flex items-center justify-between gap-3">
+                <ShieldCheck className="h-6 w-6 text-primary" />
+                <span className="font-mono text-xs text-muted-foreground">{exp.period}</span>
+              </div>
+              <h3 className="font-heading text-xl font-bold leading-snug text-foreground sm:text-2xl">
+                {exp.role}
+              </h3>
+              <p className="mt-2 text-sm font-medium text-primary">{exp.company}</p>
+              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">{exp.summary}</p>
+              <ul className="mt-5 space-y-3 border-t border-border/60 pt-5 text-sm leading-relaxed text-foreground/85">
+                {exp.highlights.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+        <div className="mt-12 border-t border-border/60 pt-8">
+          <h3 className="font-heading text-xl font-bold text-foreground">Professional training</h3>
+          <div className="mt-6 grid gap-6 lg:grid-cols-3">
+            {EXPERIENCES.filter((exp) => exp.kind === "training").map((exp) => (
+              <article key={exp.company} className="min-w-0 border-l-2 border-border pl-5">
+                <p className="font-mono text-[11px] text-muted-foreground">{exp.period}</p>
+                <h4 className="mt-3 font-heading text-lg font-bold text-foreground">
+                  {exp.company}
+                </h4>
+                <p className="mt-1 text-sm text-primary">{exp.role}</p>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{exp.summary}</p>
-                <ul className="mt-4 space-y-1.5 text-sm text-foreground/85">
+                <ul className="mt-4 space-y-2 text-xs leading-relaxed text-muted-foreground">
                   {exp.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <Shield className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
-                      <span>{item}</span>
-                    </li>
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
-              </motion.article>
+              </article>
             ))}
           </div>
         </div>

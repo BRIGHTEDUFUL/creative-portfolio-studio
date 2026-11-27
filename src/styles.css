@@ -78,18 +78,18 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(0.095 0.012 42);
+  --background: oklch(0.115 0.003 65);
   --foreground: oklch(0.96 0.008 75);
-  --card: oklch(0.14 0.014 45);
+  --card: oklch(0.165 0.004 65);
   --card-foreground: oklch(0.96 0.008 75);
   --popover: oklch(0.14 0.014 45);
   --popover-foreground: oklch(0.96 0.008 75);
   --primary: oklch(0.68 0.175 45);
   --primary-foreground: oklch(0.1 0.012 42);
-  --secondary: oklch(0.19 0.016 45);
+  --secondary: oklch(0.215 0.005 65);
   --secondary-foreground: oklch(0.94 0.008 75);
   --muted: oklch(0.18 0.014 45);
-  --muted-foreground: oklch(0.68 0.015 55);
+  --muted-foreground: oklch(0.76 0.006 65);
   --accent: oklch(0.22 0.025 45);
   --accent-foreground: oklch(0.96 0.008 75);
   --destructive: oklch(0.577 0.245 27.325);
@@ -229,7 +229,12 @@
 }
 
 @utility text-ember {
-  background: linear-gradient(100deg, var(--foreground) 0%, var(--primary) 55%, oklch(0.8 0.13 60) 100%);
+  background: linear-gradient(
+    100deg,
+    var(--foreground) 0%,
+    var(--primary) 55%,
+    oklch(0.8 0.13 60) 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -238,7 +243,12 @@
 @utility arch-frame {
   border-radius: 999px 999px 2rem 2rem;
   padding: 1px;
-  background: linear-gradient(180deg, oklch(0.72 0.17 45 / 85%), oklch(0.38 0.03 45 / 30%) 55%, transparent);
+  background: linear-gradient(
+    180deg,
+    oklch(0.72 0.17 45 / 85%),
+    oklch(0.38 0.03 45 / 30%) 55%,
+    transparent
+  );
   box-shadow: 0 30px 120px -20px oklch(0.6 0.17 42 / 45%);
 }
 
@@ -249,38 +259,59 @@
 }
 
 @keyframes hero-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
 }
 @utility animate-float {
   animation: hero-float 6s ease-in-out infinite;
 }
 
 @utility hero-name {
-  background: linear-gradient(180deg, oklch(0.78 0.02 50 / 75%) 0%, oklch(0.55 0.03 45 / 55%) 60%, oklch(0.3 0.03 45 / 20%) 100%);
+  background: linear-gradient(
+    180deg,
+    oklch(0.78 0.02 50 / 75%) 0%,
+    oklch(0.55 0.03 45 / 55%) 60%,
+    oklch(0.3 0.03 45 / 20%) 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 @utility cutout-fade {
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%), linear-gradient(180deg, #000 70%, transparent 100%);
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%),
+    linear-gradient(180deg, #000 70%, transparent 100%);
   -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%), linear-gradient(180deg, #000 70%, transparent 100%);
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%),
+    linear-gradient(180deg, #000 70%, transparent 100%);
   mask-composite: intersect;
 }
 
-/* Site-wide layered background pattern: dot matrix + circuit lines + ember glows */
+/* Restrained drafting-grid texture, kept quieter than the content. */
 @utility site-pattern {
   background-image:
-    radial-gradient(circle at 1px 1px, oklch(0.6 0.05 45 / 22%) 1px, transparent 1.6px),
-    linear-gradient(oklch(0.45 0.05 45 / 7%) 1px, transparent 1px),
-    linear-gradient(90deg, oklch(0.45 0.05 45 / 7%) 1px, transparent 1px),
-    radial-gradient(ellipse 50% 40% at 0% 30%, oklch(0.45 0.13 42 / 16%), transparent 70%),
-    radial-gradient(ellipse 45% 35% at 100% 75%, oklch(0.45 0.13 42 / 14%), transparent 70%);
-  background-size: 22px 22px, 132px 132px, 132px 132px, 100% 100%, 100% 100%;
-  -webkit-mask-image: linear-gradient(180deg, #000, oklch(0 0 0 / 75%) 50%, #000);
-  mask-image: linear-gradient(180deg, #000, oklch(0 0 0 / 75%) 50%, #000);
+    radial-gradient(
+      circle at 1px 1px,
+      color-mix(in oklab, var(--foreground) 12%, transparent) 1px,
+      transparent 1.5px
+    ),
+    linear-gradient(color-mix(in oklab, var(--foreground) 3%, transparent) 1px, transparent 1px),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--foreground) 3%, transparent) 1px,
+      transparent 1px
+    );
+  background-size:
+    28px 28px,
+    140px 140px,
+    140px 140px;
 }
 
 @utility hex-pattern {
@@ -290,9 +321,55 @@
 }
 
 @keyframes scan-line {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(100vh); }
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
 }
 @utility animate-scan {
   animation: scan-line 9s linear infinite;
+}
+
+@layer base {
+  section[id] {
+    scroll-margin-top: 88px;
+  }
+  h1,
+  h2,
+  h3,
+  p,
+  a,
+  span {
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: 0;
+  }
+  a,
+  button,
+  input,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
 }

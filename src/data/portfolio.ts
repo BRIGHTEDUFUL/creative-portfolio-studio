@@ -48,6 +48,7 @@ export const CAPABILITIES = [
 export const EXPERIENCES = [
   {
     role: "Co-Founder",
+    kind: "professional",
     company: "Synthxos",
     period: "Present",
     url: "https://www.synthxos.com/",
@@ -60,6 +61,7 @@ export const EXPERIENCES = [
   },
   {
     role: "Security & Network Intern",
+    kind: "professional",
     company: "Ghana Air Force Headquarters",
     period: "Internship",
     summary:
@@ -70,35 +72,38 @@ export const EXPERIENCES = [
     ],
   },
   {
-    role: "SOC Analyst Job Simulation",
+    role: "SOC Analyst",
+    kind: "training",
     company: "Commonwealth Bank",
     period: "Sep 2024 – Oct 2024",
     summary:
-      "Hands-on financial sector security operations covering proactive defense and continuity.",
+      "Professional training in financial-sector security operations, proactive defense, and continuity.",
     highlights: [
-      "Threat hunting across simulated enterprise banking telemetry",
+      "Threat hunting exercises using enterprise banking telemetry",
       "Identity & access management and disaster recovery planning",
     ],
   },
   {
-    role: "Cybersecurity Analyst Intern (Simulation)",
+    role: "Cybersecurity Analyst",
+    kind: "training",
     company: "JPMorgan Chase",
     period: "Aug 2024 – Sep 2024",
     summary:
-      "Immersive cybersecurity simulation focused on enterprise risk and response frameworks.",
+      "Professional training focused on enterprise cybersecurity risk and response frameworks.",
     highlights: [
       "Vulnerability management and structured security analysis framework",
       "Authored actionable incident response playbooks",
     ],
   },
   {
-    role: "Cybersecurity Intern (Simulation)",
+    role: "Cybersecurity",
+    kind: "training",
     company: "Mastercard",
     period: "May 2024 – Jun 2024",
     summary:
-      "Network defense simulation testing rapid containment and root-cause investigation.",
+      "Professional training in network defense, rapid containment, and root-cause investigation.",
     highlights: [
-      "Identified and contained simulated cyber attacks via log & traffic analysis",
+      "Practised attack identification and containment through log and traffic analysis",
       "Developed remediation plans to prevent recurring attack vectors",
     ],
   },

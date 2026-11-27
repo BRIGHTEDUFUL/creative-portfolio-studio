@@ -10,14 +10,14 @@ const PROJECT_ICONS = {
 
 export function ProjectsSection() {
   return (
-    <section id="projects" className="border-t border-border/50 py-24 px-4 sm:px-8">
+    <section id="projects" className="border-t border-border/60 px-5 py-16 sm:px-8 sm:py-24">
       <div className="mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.6 }}
-          className="mb-14"
+          className="mb-10"
         >
           <p className="font-mono text-xs tracking-[0.2em] uppercase text-primary">
             Selected Security Work
@@ -27,7 +27,7 @@ export function ProjectsSection() {
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {PROJECTS.map((project, idx) => {
             const Icon = PROJECT_ICONS[project.icon];
             return (
@@ -37,20 +37,20 @@ export function ProjectsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.55, delay: idx * 0.1 }}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card/85 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-primary/60"
+                className={`group relative flex min-w-0 flex-col justify-between rounded-lg border bg-card/85 p-6 transition-colors hover:border-primary/60 ${project.featured ? "border-primary/50 md:col-span-2 lg:col-span-1" : "border-border"}`}
               >
                 <div>
                   <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="grid h-11 w-11 place-items-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
-                      <Icon className="h-5 w-5" />
+                    <div className="flex items-center gap-3">
+                      <div className="grid h-11 w-11 place-items-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      {project.featured && (
+                        <span className="font-mono inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-2.5 py-1 text-[10px] tracking-[0.16em] uppercase text-primary">
+                          <Sparkles className="h-3 w-3" /> Flagship
+                        </span>
+                      )}
                     </div>
-                    {project.featured && (
-                      <span className="font-mono inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-2.5 py-1 text-[10px] tracking-[0.16em] uppercase text-primary">
-                        <Sparkles className="h-3 w-3" /> Flagship
-                      </span>
-                    )}
-                  </div>
                     <span className="font-display text-4xl tracking-wider text-foreground/15 transition-colors group-hover:text-primary/35">
                       {project.number}
                     </span>

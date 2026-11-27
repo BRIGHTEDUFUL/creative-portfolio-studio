@@ -1,129 +1,92 @@
-import { motion } from "framer-motion";
-import {
-  Radar,
-  ShieldAlert,
-  Flame,
-  Cloud,
-  Terminal,
-  Activity,
-  Network,
-  Sparkles,
-  ArrowUpRight,
-  FileDown,
-} from "lucide-react";
+import { ArrowDown, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { ASSETS, CAPABILITIES, PROFILE } from "@/data/portfolio";
-
-const ICON_MAP = {
-  Radar,
-  ShieldAlert,
-  Flame,
-  Cloud,
-  Terminal,
-  Activity,
-  Network,
-  Sparkles,
-} as const;
+import { Button } from "@/components/ui/button";
 
 export function HeroSection() {
-  const marqueeItems = [...CAPABILITIES, ...CAPABILITIES];
-
   return (
-    <section
-      id="home"
-      className="relative flex min-h-screen flex-col justify-between overflow-hidden pt-20 pb-4"
-    >
-      {/* Warm obsidian-amber radial studio spotlight behind the portrait */}
-      <div
-        aria-hidden="true"
-        className="hero-spotlight pointer-events-none absolute inset-0 scale-110"
-      />
-
-      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col items-center px-5 sm:px-8">
-        {/* Giant name sitting behind the portrait */}
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="hero-name pointer-events-none absolute inset-x-0 top-[14%] z-0 select-none text-center font-display text-[19vw] leading-none tracking-[0.01em] whitespace-nowrap lg:top-[16%] lg:text-[15.5rem]"
-        >
-          {PROFILE.firstName} {PROFILE.lastName}
-        </motion.h1>
-
-        {/* Studio portrait */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 mt-auto w-[340px] sm:w-[480px] lg:w-[min(600px,66vh)]"
-        >
-          <img
-            src={ASSETS.heroPortrait}
-            alt="Bright Eduful in a tailored navy blazer"
-            fetchPriority="high"
-            className="cutout-fade aspect-[5/6] w-full object-cover object-top"
-          />
-        </motion.div>
-
-        {/* Tagline left, CTA right */}
-        <div className="relative z-20 -mt-12 grid w-full grid-cols-1 items-center gap-6 pb-6 text-center lg:absolute lg:inset-x-10 lg:bottom-[18%] lg:mt-0 lg:w-auto lg:grid-cols-2 lg:pb-0 lg:text-left">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.35 }}
-            className="mx-auto max-w-sm lg:mx-0"
-          >
+    <section id="home" className="relative overflow-hidden pt-20">
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="relative h-[330px] min-[360px]:h-[390px] sm:h-[440px] md:h-[490px] xl:h-[560px]">
+          <h1 className="hero-name pointer-events-none absolute inset-x-0 top-12 text-center font-display text-[64px] leading-none sm:top-16 sm:text-[112px] lg:text-[144px] xl:text-[160px]">
+            {PROFILE.firstName} {PROFILE.lastName}
+          </h1>
+          <div className="absolute inset-x-0 top-0 mx-auto w-[320px] max-w-full sm:w-[380px] md:w-[430px] xl:w-[490px]">
+            <img
+              src={ASSETS.heroPortrait}
+              alt="Bright Eduful in a tailored navy blazer"
+              fetchPriority="high"
+              className="cutout-fade aspect-[5/6] w-full object-cover object-top"
+            />
+          </div>
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent" />
+          <div className="absolute bottom-6 left-0 hidden max-w-[245px] md:block lg:max-w-[280px]">
+            <p className="mb-3 flex items-center gap-2 font-mono text-[11px] uppercase text-primary">
+              <ShieldCheck className="h-4 w-4" /> Cybersecurity Analyst
+            </p>
+            <p className="text-lg font-medium leading-relaxed text-foreground">
+              Building with purpose.
+              <br />
+              Securing what matters.
+            </p>
             <a
               href={PROFILE.synthxosUrl}
               target="_blank"
               rel="noreferrer"
-              className="mb-4 inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.16em] uppercase text-primary hover:underline"
+              className="mt-4 inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary"
             >
               Co-Founder at Synthxos <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
-            <p className="text-base leading-relaxed text-foreground/85 lg:text-lg">{PROFILE.tagline}</p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.45 }}
-            className="flex flex-wrap items-center justify-center gap-3 lg:justify-end"
-          >
-            <a
-              href="#contact"
-              className="cta-glow inline-flex items-center gap-2 rounded-2xl bg-foreground px-8 py-4 text-sm font-semibold text-background transition-transform duration-200 hover:scale-[1.03]"
+          </div>
+          <div className="absolute bottom-6 right-0 hidden flex-col items-end gap-3 md:flex">
+            <Button
+              asChild
+              size="lg"
+              className="h-12 bg-foreground px-6 text-background hover:bg-foreground/90"
             >
-              Book a free call
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-            <a
-              href={ASSETS.resumePdf}
-              target="_blank"
-              rel="noreferrer"
-              className="glass-pill inline-flex items-center gap-2 rounded-2xl px-5 py-4 text-sm font-medium text-foreground transition-colors hover:border-primary/60 hover:text-primary"
-            >
-              <FileDown className="h-4 w-4 text-primary" />
-              Resume
-            </a>
-          </motion.div>
+              <a href="#contact">
+                Let’s connect <ArrowUpRight />
+              </a>
+            </Button>
+            <Button asChild variant="link" className="text-muted-foreground">
+              <a href="#experience">
+                Explore my experience <ArrowDown />
+              </a>
+            </Button>
+          </div>
+        </div>
+        <div className="relative pb-8 text-center md:hidden">
+          <p className="mb-3 font-heading text-xl font-bold text-foreground">{PROFILE.name}</p>
+          <p className="flex items-center justify-center gap-2 font-mono text-[11px] uppercase text-primary">
+            <ShieldCheck className="h-4 w-4" /> Cybersecurity Analyst · Co-Founder
+          </p>
+          <p className="mx-auto mt-3 max-w-sm text-base leading-relaxed text-foreground">
+            Building with purpose. Securing what matters.
+          </p>
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
+            <Button asChild className="h-11 bg-foreground text-background hover:bg-foreground/90">
+              <a href="#contact">
+                Let’s connect <ArrowUpRight />
+              </a>
+            </Button>
+            <Button asChild variant="outline" className="h-11">
+              <a href="#experience">
+                Experience <ArrowDown />
+              </a>
+            </Button>
+          </div>
         </div>
       </div>
-
-      {/* Bottom capability pills marquee */}
-      <div className="relative z-20 mt-2 w-full overflow-hidden border-y border-border/50 py-3.5">
-        <div className="animate-marquee flex w-max gap-3">
-          {marqueeItems.map((cap, idx) => {
-            const Icon = ICON_MAP[cap.icon];
-            return (
-              <div
-                key={`${cap.label}-${idx}`}
-                className="glass-pill flex items-center gap-2.5 rounded-2xl px-4 py-2.5 text-xs font-medium text-foreground/90 sm:text-sm"
-              >
-                <Icon className="h-4 w-4 shrink-0 text-primary" />
-                <span className="whitespace-nowrap">{cap.label}</span>
-              </div>
-            );
-          })}
+      <div className="border-y border-border/60 bg-background/80">
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-6 gap-y-3 px-5 py-5 sm:px-8">
+          {CAPABILITIES.filter((_, i) => [0, 2, 3, 4, 6].includes(i)).map((cap) => (
+            <span
+              key={cap.label}
+              className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground"
+            >
+              <span className="h-1 w-1 rounded-full bg-primary" />
+              {cap.label}
+            </span>
+          ))}
         </div>
       </div>
     </section>

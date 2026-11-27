@@ -7,6 +7,7 @@ import { ExperienceSection } from "@/components/ExperienceSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { CredentialsSection } from "@/components/CredentialsSection";
 import { ContactSection } from "@/components/ContactSection";
+import { ASSETS } from "@/data/portfolio";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -17,7 +18,10 @@ export const Route = createFileRoute("/")({
         content:
           "Portfolio of Bright Eduful — Co-Founder of Synthxos and Cybersecurity Analyst specializing in threat analysis, vulnerability management, and incident response.",
       },
-      { property: "og:title", content: "Bright Eduful — Co-Founder of Synthxos & Cybersecurity Analyst" },
+      {
+        property: "og:title",
+        content: "Bright Eduful — Co-Founder of Synthxos & Cybersecurity Analyst",
+      },
       {
         property: "og:description",
         content:
@@ -25,6 +29,12 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...(ASSETS.heroPortrait.startsWith("https://")
+        ? [
+            { property: "og:image", content: ASSETS.heroPortrait },
+            { name: "twitter:image", content: ASSETS.heroPortrait },
+          ]
+        : []),
     ],
   }),
   component: Index,
@@ -32,17 +42,22 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <div className="relative min-h-screen bg-background text-foreground">
+    <div className="relative min-h-screen overflow-x-clip bg-background text-foreground">
       <div aria-hidden="true" className="site-pattern pointer-events-none fixed inset-0 z-0" />
-      <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-0 h-40 bg-gradient-to-b from-primary/5 to-transparent animate-scan" />
+      <a
+        href="#experience"
+        className="sr-only fixed left-4 top-4 z-[60] rounded-md bg-foreground px-4 py-3 text-background focus:not-sr-only"
+      >
+        Skip to experience
+      </a>
       <Navbar />
       <main className="relative z-10">
         <HeroSection />
-        <StorySection />
         <SecuritySection />
         <ExperienceSection />
         <ProjectsSection />
         <CredentialsSection />
+        <StorySection />
         <ContactSection />
       </main>
     </div>
