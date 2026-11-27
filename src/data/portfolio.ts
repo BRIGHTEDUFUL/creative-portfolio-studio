@@ -96,30 +96,33 @@ export const EXPERIENCES = [
 export const PROJECTS = [
   {
     number: "01",
+    title: "ACS Capture The Flag",
+    category: "Security Training Platform",
+    description:
+      "Designed and built a Capture The Flag competition for ACS, a telecommunications company, as a university project — authored the challenge tracks, stood up the playing environment, and ran the event end to end for players.",
+    stack: ["CTF Platform", "Challenge Design", "Telecom Security"],
+    icon: "Flag",
+    featured: true,
+  },
+  {
+    number: "02",
     title: "Vulnerability Scanner",
     category: "Offensive & Defensive Tooling",
     description:
       "Automated network and service vulnerability scanner built with Python and Nmap to surface open ports, misconfigurations, and exploitable exposures.",
     stack: ["Python", "Nmap", "Network Security"],
     icon: "ScanSearch",
+    featured: false,
   },
   {
-    number: "02",
+    number: "03",
     title: "SIEM Threat Hunting Lab",
     category: "Detection Engineering",
     description:
       "End-to-end threat hunting pipeline using Splunk and the ELK Stack to ingest telemetry, correlate anomalies, and investigate suspicious network activity.",
     stack: ["Splunk", "ELK Stack", "Log Analysis"],
     icon: "Radar",
-  },
-  {
-    number: "03",
-    title: "Security Awareness Campaign",
-    category: "Human Risk Management",
-    description:
-      "Designed and executed a phishing simulation and security quiz program with full methodology and executive risk reporting.",
-    stack: ["Phishing Simulation", "Risk Reporting", "ISO / NIST"],
-    icon: "ShieldCheck",
+    featured: false,
   },
 ] as const;
 

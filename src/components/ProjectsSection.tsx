@@ -1,11 +1,11 @@
 import { motion } from "framer-motion";
-import { ScanSearch, Radar, ShieldCheck } from "lucide-react";
+import { Flag, ScanSearch, Radar, Sparkles } from "lucide-react";
 import { PROJECTS } from "@/data/portfolio";
 
 const PROJECT_ICONS = {
+  Flag,
   ScanSearch,
   Radar,
-  ShieldCheck,
 } as const;
 
 export function ProjectsSection() {
@@ -41,9 +41,16 @@ export function ProjectsSection() {
               >
                 <div>
                   <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
                     <div className="grid h-11 w-11 place-items-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
                       <Icon className="h-5 w-5" />
                     </div>
+                    {project.featured && (
+                      <span className="font-mono inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-2.5 py-1 text-[10px] tracking-[0.16em] uppercase text-primary">
+                        <Sparkles className="h-3 w-3" /> Flagship
+                      </span>
+                    )}
+                  </div>
                     <span className="font-display text-4xl tracking-wider text-foreground/15 transition-colors group-hover:text-primary/35">
                       {project.number}
                     </span>
