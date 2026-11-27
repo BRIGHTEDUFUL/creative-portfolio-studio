@@ -54,13 +54,13 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 mt-auto w-[280px] sm:w-[400px] lg:w-[min(460px,52vh)]"
+          className="relative z-10 mt-auto w-[340px] sm:w-[480px] lg:w-[min(600px,66vh)]"
         >
           <img
             src={ASSETS.heroPortrait}
             alt="Bright Eduful in a tailored navy blazer"
             fetchPriority="high"
-            className="cutout-fade aspect-[2/3] w-full object-cover object-top"
+            className="cutout-fade aspect-[5/6] w-full object-cover object-top"
           />
         </motion.div>
 
