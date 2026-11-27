@@ -99,8 +99,8 @@ export const PROJECTS = [
     title: "ACS Capture The Flag",
     category: "Security Training Platform",
     description:
-      "Designed and built a Capture The Flag competition for ACS, a telecommunications company, as a university project — authored the challenge tracks, stood up the playing environment, and ran the event end to end for players.",
-    stack: ["CTF Platform", "Challenge Design", "Telecom Security"],
+      "Developed the entire Capture The Flag system solo for ACS, a telecommunications company, as a university project — the platform, the challenges, and everything running behind them, built from the ground up.",
+    stack: ["Solo Build", "CTF Platform", "Telecom"],
     icon: "Flag",
     featured: true,
   },
