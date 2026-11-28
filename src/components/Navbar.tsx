@@ -22,11 +22,11 @@ export function Navbar() {
   }, []);
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/90 backdrop-blur-xl">
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+      <div className="mx-auto grid h-20 max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 sm:flex sm:justify-between sm:px-8">
         <a
           href="#home"
           onClick={() => setOpen(false)}
-          className="shrink-0 font-heading text-sm font-bold uppercase text-foreground"
+          className="min-w-0 truncate font-heading text-sm font-bold uppercase text-foreground"
         >
           <span className="italic">{PROFILE.firstName}</span>{" "}
           <span className="font-normal text-muted-foreground">{PROFILE.lastName}</span>
@@ -45,7 +45,7 @@ export function Navbar() {
             </Button>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex">
             <a href="#contact">
               Get in touch <ArrowUpRight />
@@ -68,7 +68,7 @@ export function Navbar() {
         <nav
           id="mobile-navigation"
           aria-label="Mobile"
-          className="border-t border-border bg-background px-5 pb-5 pt-3 lg:hidden"
+          className="max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-border bg-background px-5 pb-5 pt-3 lg:hidden"
         >
           {NAV_LINKS.map((item) => (
             <Button
