@@ -177,8 +177,8 @@ export const CERTIFICATIONS = [
     featured: false,
   },
   {
-    title: "Google Data Analytics & Splunk Expert",
-    issuer: "Google / Splunk",
+    title: "Splunk Expert",
+    issuer: "Splunk",
     date: "Certified",
     featured: false,
   },
