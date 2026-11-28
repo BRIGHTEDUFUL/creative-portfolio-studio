@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ShieldCheck } from "@/components/portfolio-icons";
 import { ASSETS, CAPABILITIES, PROFILE } from "@/data/portfolio";
 import { Button } from "@/components/ui/button";
 
@@ -21,7 +21,7 @@ export function HeroSection() {
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent" />
           <div className="absolute bottom-6 left-0 hidden max-w-[245px] md:block lg:max-w-[280px]">
             <p className="mb-3 flex items-center gap-2 font-mono text-[11px] uppercase text-primary">
-              <ShieldCheck className="h-4 w-4" /> Cybersecurity Analyst
+              <ShieldCheck weight="duotone" className="h-4 w-4 shrink-0" /> Cybersecurity Analyst
             </p>
             <p className="text-lg font-medium leading-relaxed text-foreground">
               Building with purpose.
@@ -57,7 +57,8 @@ export function HeroSection() {
         <div className="relative pb-8 text-center md:hidden">
           <p className="mb-3 font-heading text-xl font-bold text-foreground">{PROFILE.name}</p>
           <p className="flex items-center justify-center gap-2 font-mono text-[11px] uppercase text-primary">
-            <ShieldCheck className="h-4 w-4" /> Cybersecurity Analyst · Co-Founder
+            <ShieldCheck weight="duotone" className="h-4 w-4 shrink-0" /> Cybersecurity Analyst ·
+            Co-Founder
           </p>
           <p className="mx-auto mt-3 max-w-sm text-base leading-relaxed text-foreground">
             Building with purpose. Securing what matters.

@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin, ArrowUpRight, ArrowUp } from "lucide-react";
+import { Mail, Phone, MapPin, ArrowUpRight, ArrowUp } from "@/components/portfolio-icons";
 import { PROFILE } from "@/data/portfolio";
 import { Button } from "@/components/ui/button";
 
@@ -33,18 +33,18 @@ export function ContactSection() {
               href={`mailto:${PROFILE.email}`}
               className="flex items-start gap-3 text-sm text-foreground hover:text-primary"
             >
-              <Mail className="h-5 w-5 shrink-0 text-primary" />
+              <Mail weight="duotone" className="h-5 w-5 shrink-0 text-primary" />
               <span className="break-all">{PROFILE.email}</span>
             </a>
             <a
               href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}
               className="flex items-center gap-3 text-sm text-foreground hover:text-primary"
             >
-              <Phone className="h-5 w-5 shrink-0 text-primary" />
+              <Phone weight="duotone" className="h-5 w-5 shrink-0 text-primary" />
               {PROFILE.phone}
             </a>
             <p className="flex items-center gap-3 text-sm text-muted-foreground">
-              <MapPin className="h-5 w-5 shrink-0 text-primary" />
+              <MapPin weight="duotone" className="h-5 w-5 shrink-0 text-primary" />
               {PROFILE.location}
             </p>
             <div className="flex flex-wrap gap-3">

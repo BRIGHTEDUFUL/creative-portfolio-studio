@@ -1,4 +1,4 @@
-import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Buildings, ShieldStar } from "@/components/portfolio-icons";
 import { EXPERIENCES, PROFILE } from "@/data/portfolio";
 import { Button } from "@/components/ui/button";
 
@@ -28,7 +28,11 @@ export function ExperienceSection() {
               className={`min-w-0 rounded-lg border bg-card/85 p-6 sm:p-8 ${exp.company === "Ghana Air Force Headquarters" ? "border-primary/50" : "border-border"}`}
             >
               <div className="mb-6 flex items-center justify-between gap-3">
-                <ShieldCheck className="h-6 w-6 text-primary" />
+                {exp.company === "Ghana Air Force Headquarters" ? (
+                  <ShieldStar weight="duotone" className="h-8 w-8 shrink-0 text-primary" />
+                ) : (
+                  <Buildings weight="duotone" className="h-8 w-8 shrink-0 text-signal" />
+                )}
                 <span className="font-mono text-xs text-muted-foreground">{exp.period}</span>
               </div>
               <h3 className="font-heading text-xl font-bold leading-snug text-foreground sm:text-2xl">

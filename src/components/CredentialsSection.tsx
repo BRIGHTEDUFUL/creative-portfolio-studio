@@ -1,4 +1,4 @@
-import { Award, GraduationCap } from "lucide-react";
+import { Award, GraduationCap } from "@/components/portfolio-icons";
 import { CERTIFICATIONS, PROFILE } from "@/data/portfolio";
 
 export function CredentialsSection() {
@@ -13,7 +13,7 @@ export function CredentialsSection() {
         </div>
         <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
           <div className="min-w-0 border-l-2 border-primary pl-6">
-            <GraduationCap className="h-6 w-6 text-primary" />
+            <GraduationCap weight="duotone" className="h-9 w-9 text-data" />
             <h3 className="mt-5 font-heading text-2xl font-bold text-foreground">
               {PROFILE.education.degree}
             </h3>
@@ -39,7 +39,7 @@ export function CredentialsSection() {
                 className="min-w-0 rounded-lg border border-border bg-card/80 p-5"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <Award className="h-5 w-5 shrink-0 text-primary" />
+                  <Award weight="duotone" className="h-7 w-7 shrink-0 text-primary" />
                   <span className="font-mono text-[11px] text-muted-foreground">{cert.issuer}</span>
                 </div>
                 <h3 className="mt-4 font-heading text-base font-bold leading-relaxed text-foreground">

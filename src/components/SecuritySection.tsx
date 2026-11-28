@@ -1,13 +1,45 @@
-import { ShieldCheck, Radar, Flame, Cloud, Terminal, Network } from "lucide-react";
+import {
+  ShieldCheck,
+  Crosshair,
+  Siren,
+  CloudCheck,
+  Terminal,
+  Network,
+} from "@/components/portfolio-icons";
 import { CERTIFICATIONS, PROJECTS } from "@/data/portfolio";
 
 const DOMAINS = [
-  { icon: Radar, title: "Threat analysis & hunting", tools: "Splunk · ELK · Log analysis" },
-  { icon: ShieldCheck, title: "Vulnerability management", tools: "Nmap · Python · Risk scoring" },
-  { icon: Flame, title: "Incident response", tools: "Playbooks · Containment · Root cause" },
-  { icon: Cloud, title: "Cloud security", tools: "Microsoft Azure · IAM" },
-  { icon: Terminal, title: "Penetration testing", tools: "Kali Linux · OSINT · API testing" },
-  { icon: Network, title: "Network defense", tools: "Fortinet · Traffic analysis" },
+  {
+    icon: Crosshair,
+    color: "text-primary",
+    title: "Threat analysis & hunting",
+    tools: "Splunk · ELK · Log analysis",
+  },
+  {
+    icon: ShieldCheck,
+    color: "text-signal",
+    title: "Vulnerability management",
+    tools: "Nmap · Python · Risk scoring",
+  },
+  {
+    icon: Siren,
+    color: "text-primary",
+    title: "Incident response",
+    tools: "Playbooks · Containment · Root cause",
+  },
+  { icon: CloudCheck, color: "text-data", title: "Cloud security", tools: "Microsoft Azure · IAM" },
+  {
+    icon: Terminal,
+    color: "text-signal",
+    title: "Penetration testing",
+    tools: "Kali Linux · OSINT · API testing",
+  },
+  {
+    icon: Network,
+    color: "text-data",
+    title: "Network defense",
+    tools: "Fortinet · Traffic analysis",
+  },
 ];
 
 export function SecuritySection() {
@@ -43,9 +75,12 @@ export function SecuritySection() {
         </div>
         <div className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
           {DOMAINS.map((domain) => (
-            <div key={domain.title} className="flex min-w-0 gap-4 border-b border-border/60 py-6">
-              <domain.icon className="mt-1 h-5 w-5 shrink-0 text-primary" />
-              <div>
+            <div
+              key={domain.title}
+              className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] gap-4 border-b border-border/60 py-6"
+            >
+              <domain.icon weight="duotone" className={`mt-0.5 h-8 w-8 shrink-0 ${domain.color}`} />
+              <div className="min-w-0">
                 <h3 className="font-heading text-base font-bold text-foreground">{domain.title}</h3>
                 <p className="mt-2 font-mono text-[11px] leading-relaxed text-muted-foreground">
                   {domain.tools}

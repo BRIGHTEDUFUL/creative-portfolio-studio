@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "@/components/portfolio-icons";
 import { PROFILE } from "@/data/portfolio";
 import { Button } from "@/components/ui/button";
 

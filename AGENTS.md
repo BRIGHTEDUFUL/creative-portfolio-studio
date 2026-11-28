@@ -35,3 +35,4 @@ use the editor.
 
 - Keep professional engagements and professional training grouped separately using the experience `kind` field, so concise role titles do not imply training was employment.
 - Use a shared content width and in-page section anchors with a fixed-header scroll offset, so navigation reveals full section headings across screen sizes.
+- Portfolio icons use the shared SSR-safe Phosphor export module; project schematics live in SecurityGraphic so their visual language remains consistent without implying real system screenshots.
