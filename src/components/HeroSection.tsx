@@ -11,7 +11,7 @@ function ExpertiseBadge() {
       <span className="hero-badge-mark grid h-12 w-11 shrink-0 place-items-center">
         <ShieldStar weight="duotone" className="h-7 w-7 text-primary" aria-hidden="true" />
       </span>
-      <span className="flex flex-col">
+      <span className="flex flex-col text-left">
         <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-muted-foreground">
           Cybersecurity
         </span>
@@ -19,8 +19,8 @@ function ExpertiseBadge() {
           Expert
         </span>
       </span>
-      <span aria-hidden="true" className="ml-1 hidden h-7 w-px bg-border sm:block" />
-      <span className="hidden font-mono text-[9px] uppercase leading-relaxed tracking-[0.16em] text-primary sm:block">
+      <span aria-hidden="true" className="ml-1 hidden h-7 w-px bg-border xl:block" />
+      <span className="hidden font-mono text-[9px] uppercase leading-relaxed tracking-[0.16em] text-primary xl:block">
         Defense
         <br />
         Engineering
@@ -32,36 +32,26 @@ function ExpertiseBadge() {
 export function HeroSection() {
   return (
     <section id="home" className="relative overflow-hidden pt-20">
-      <div
-        aria-hidden="true"
-        className="hero-grid pointer-events-none absolute inset-0 opacity-70"
-      />
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="relative grid gap-5 py-8 sm:py-10 md:min-h-[620px] md:grid-cols-[minmax(0,1.08fr)_minmax(300px,0.92fr)] md:grid-rows-[auto_auto] md:gap-x-2 md:gap-y-0 lg:min-h-[670px]">
-          <div className="relative z-20 md:col-start-1 md:row-start-1 md:self-end md:pt-12">
-            <ExpertiseBadge />
-            <h1 className="mt-6 font-display text-[clamp(5rem,24vw,7.5rem)] leading-[0.82] sm:text-[8.5rem] md:mt-7 md:text-[clamp(5.25rem,10vw,8.75rem)] xl:text-[10rem]">
-              <span className="block text-foreground">{PROFILE.firstName}</span>
-              <span className="text-ember block">{PROFILE.lastName}</span>
-            </h1>
-          </div>
+        <div className="relative h-[500px] min-[360px]:h-[540px] sm:h-[570px] md:h-[490px] lg:h-[540px] xl:h-[560px]">
+          <h1 className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-4 font-display text-[56px] leading-none min-[360px]:text-[64px] sm:text-[88px] md:top-16 md:text-[64px] lg:text-[96px] xl:text-[128px]">
+            <span className="hero-name block text-left">{PROFILE.firstName}</span>
+            <span className="hero-name block text-right">{PROFILE.lastName}</span>
+          </h1>
 
-          <div className="relative z-10 mx-auto w-full max-w-[380px] md:col-start-2 md:row-span-2 md:row-start-1 md:max-w-[490px] md:self-center lg:translate-x-4">
-            <div aria-hidden="true" className="hero-spotlight absolute -inset-16" />
-            <div
-              aria-hidden="true"
-              className="absolute left-[8%] right-[8%] top-[7%] h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"
-            />
+          <div className="absolute inset-x-0 top-20 mx-auto w-[320px] max-w-full sm:top-24 sm:w-[380px] md:top-0 md:w-[340px] lg:w-[430px] xl:w-[490px]">
             <img
               src={ASSETS.heroPortrait}
               alt="Bright Eduful in a tailored navy blazer"
               fetchPriority="high"
-              className="cutout-fade relative aspect-[5/6] w-full object-cover object-top"
+              className="cutout-fade aspect-[5/6] w-full object-cover object-top"
             />
           </div>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent" />
 
-          <div className="relative z-20 md:col-start-1 md:row-start-2 md:self-start md:pb-12 md:pt-7">
-            <p className="max-w-sm text-lg font-medium leading-relaxed text-foreground">
+          <div className="absolute bottom-6 left-0 z-30 hidden max-w-[300px] md:block">
+            <ExpertiseBadge />
+            <p className="mt-4 text-lg font-medium leading-relaxed text-foreground">
               Building with purpose.
               <br />
               Securing what matters.
@@ -70,31 +60,59 @@ export function HeroSection() {
               href={PROFILE.synthxosUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-3 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-primary"
+              className="mt-3 inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-primary"
             >
               Co-Founder at Synthxos <ArrowUpRight weight="duotone" className="h-3.5 w-3.5" />
             </a>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Button
-                asChild
-                size="lg"
-                className="h-12 bg-foreground px-6 text-background hover:bg-foreground/90"
-              >
-                <a href="#contact">
-                  Let’s connect <ArrowUpRight weight="duotone" />
-                </a>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="h-12">
-                <a href="#experience">
-                  Explore experience <ArrowDown weight="duotone" />
-                </a>
-              </Button>
-            </div>
+          </div>
+
+          <div className="absolute bottom-6 right-0 z-30 hidden flex-col items-end gap-3 md:flex">
+            <Button
+              asChild
+              size="lg"
+              className="h-12 bg-foreground px-6 text-background hover:bg-foreground/90"
+            >
+              <a href="#contact">
+                Let’s connect <ArrowUpRight weight="duotone" />
+              </a>
+            </Button>
+            <Button asChild variant="link" className="text-muted-foreground">
+              <a href="#experience">
+                Explore my experience <ArrowDown weight="duotone" />
+              </a>
+            </Button>
+          </div>
+        </div>
+
+        <div className="relative pb-8 text-center md:hidden">
+          <ExpertiseBadge />
+          <p className="mx-auto mt-4 max-w-sm text-base leading-relaxed text-foreground">
+            Building with purpose. Securing what matters.
+          </p>
+          <a
+            href={PROFILE.synthxosUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-3 inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-primary"
+          >
+            Co-Founder at Synthxos <ArrowUpRight weight="duotone" className="h-3.5 w-3.5" />
+          </a>
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
+            <Button asChild className="h-11 bg-foreground text-background hover:bg-foreground/90">
+              <a href="#contact">
+                Let’s connect <ArrowUpRight weight="duotone" />
+              </a>
+            </Button>
+            <Button asChild variant="outline" className="h-11">
+              <a href="#experience">
+                Experience <ArrowDown weight="duotone" />
+              </a>
+            </Button>
           </div>
         </div>
       </div>
 
-      <div className="relative border-y border-border/60 bg-background/80">
+      <div className="border-y border-border/60 bg-background/80">
         <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-6 gap-y-3 px-5 py-5 sm:px-8">
           {CAPABILITIES.filter((_, i) => [0, 2, 3, 4, 6].includes(i)).map((cap) => (
             <span

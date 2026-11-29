@@ -277,6 +277,18 @@
   animation: hero-float 6s ease-in-out infinite;
 }
 
+@utility hero-name {
+  background: linear-gradient(
+    180deg,
+    oklch(0.78 0.02 50 / 75%) 0%,
+    oklch(0.55 0.03 45 / 55%) 60%,
+    oklch(0.3 0.03 45 / 20%) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 @utility hero-badge {
   position: relative;
   background: linear-gradient(
