@@ -48,7 +48,7 @@ export function Navbar() {
         <div className="flex shrink-0 items-center gap-2">
           <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex">
             <a href="#contact">
-              Get in touch <ArrowUpRight />
+              Get in touch <ArrowUpRight weight="duotone" />
             </a>
           </Button>
           <Button
@@ -60,7 +60,7 @@ export function Navbar() {
             onClick={() => setOpen((v) => !v)}
             className="lg:hidden"
           >
-            {open ? <X /> : <Menu />}
+            {open ? <X weight="duotone" /> : <Menu weight="duotone" />}
           </Button>
         </div>
       </div>
@@ -84,7 +84,7 @@ export function Navbar() {
           ))}
           <Button asChild className="mt-3 h-11 w-full">
             <a href="#contact" onClick={() => setOpen(false)}>
-              Get in touch <ArrowUpRight />
+              Get in touch <ArrowUpRight weight="duotone" />
             </a>
           </Button>
         </nav>

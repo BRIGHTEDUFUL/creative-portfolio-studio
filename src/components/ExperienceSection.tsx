@@ -17,7 +17,7 @@ export function ExperienceSection() {
           </div>
           <Button asChild variant="link" className="shrink-0 justify-start self-start px-0">
             <a href={PROFILE.synthxosUrl} target="_blank" rel="noreferrer">
-              Visit Synthxos <ArrowUpRight />
+              Visit Synthxos <ArrowUpRight weight="duotone" />
             </a>
           </Button>
         </div>

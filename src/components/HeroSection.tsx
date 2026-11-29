@@ -44,12 +44,12 @@ export function HeroSection() {
               className="h-12 bg-foreground px-6 text-background hover:bg-foreground/90"
             >
               <a href="#contact">
-                Let’s connect <ArrowUpRight />
+                Let’s connect <ArrowUpRight weight="duotone" />
               </a>
             </Button>
             <Button asChild variant="link" className="text-muted-foreground">
               <a href="#experience">
-                Explore my experience <ArrowDown />
+                Explore my experience <ArrowDown weight="duotone" />
               </a>
             </Button>
           </div>
@@ -66,12 +66,12 @@ export function HeroSection() {
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             <Button asChild className="h-11 bg-foreground text-background hover:bg-foreground/90">
               <a href="#contact">
-                Let’s connect <ArrowUpRight />
+                Let’s connect <ArrowUpRight weight="duotone" />
               </a>
             </Button>
             <Button asChild variant="outline" className="h-11">
               <a href="#experience">
-                Experience <ArrowDown />
+                Experience <ArrowDown weight="duotone" />
               </a>
             </Button>
           </div>

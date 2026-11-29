@@ -24,7 +24,7 @@ export function ContactSection() {
               className="mt-7 h-12 bg-foreground text-background hover:bg-foreground/90"
             >
               <a href={`mailto:${PROFILE.email}`}>
-                Email Bright <ArrowUpRight />
+                Email Bright <ArrowUpRight weight="duotone" />
               </a>
             </Button>
           </div>
@@ -50,12 +50,12 @@ export function ContactSection() {
             <div className="flex flex-wrap gap-3">
               <Button asChild variant="outline" size="sm">
                 <a href={PROFILE.synthxosUrl} target="_blank" rel="noreferrer">
-                  Synthxos <ArrowUpRight />
+                  Synthxos <ArrowUpRight weight="duotone" />
                 </a>
               </Button>
               <Button asChild variant="outline" size="sm">
                 <a href={PROFILE.linkedin} target="_blank" rel="noreferrer">
-                  LinkedIn <ArrowUpRight />
+                  LinkedIn <ArrowUpRight weight="duotone" />
                 </a>
               </Button>
             </div>
@@ -69,7 +69,7 @@ export function ContactSection() {
             <span>Cybersecurity Analyst · Co-Founder</span>
             <Button asChild variant="ghost" size="icon">
               <a href="#home" aria-label="Back to top" title="Back to top">
-                <ArrowUp />
+                <ArrowUp weight="duotone" />
               </a>
             </Button>
           </div>
