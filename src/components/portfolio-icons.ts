@@ -10,6 +10,7 @@ export {
   EnvelopeSimpleIcon as Mail,
   FlagPennantIcon as Flag,
   GraduationCapIcon as GraduationCap,
+  LinkedinLogoIcon as Linkedin,
   ListIcon as Menu,
   MapPinAreaIcon as MapPin,
   MedalIcon as Medal,

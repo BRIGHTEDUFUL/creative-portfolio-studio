@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 function ExpertiseBadge() {
   return (
     <div
-      className="hero-badge inline-flex items-center gap-3 py-2 pl-2 pr-5"
+      className="hero-badge hero-badge-enter inline-flex items-center gap-3 py-2 pl-2 pr-5"
       aria-label="Cybersecurity Expert"
     >
       <span className="hero-badge-mark grid h-12 w-11 shrink-0 place-items-center">
@@ -36,11 +36,15 @@ export function HeroSection() {
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <div className="relative h-[500px] min-[360px]:h-[540px] sm:h-[570px] md:h-[490px] lg:h-[540px] xl:h-[560px]">
           <h1 className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-4 font-display text-[56px] leading-none min-[360px]:text-[64px] sm:text-[88px] md:top-16 md:text-[64px] lg:text-[96px] xl:text-[128px]">
-            <span className="hero-name block text-left">{PROFILE.firstName}</span>
-            <span className="hero-name block text-right">{PROFILE.lastName}</span>
+            <span className="hero-name hero-name-left-enter block text-left">
+              {PROFILE.firstName}
+            </span>
+            <span className="hero-name hero-name-right-enter block text-right">
+              {PROFILE.lastName}
+            </span>
           </h1>
 
-          <div className="absolute inset-x-0 top-20 mx-auto w-[320px] max-w-full sm:top-24 sm:w-[380px] md:top-0 md:w-[340px] lg:w-[430px] xl:w-[490px]">
+          <div className="hero-portrait-enter absolute inset-x-0 top-20 mx-auto w-[320px] max-w-full sm:top-24 sm:w-[380px] md:top-0 md:w-[340px] lg:w-[430px] xl:w-[490px]">
             <img
               src={ASSETS.heroPortrait}
               alt="Bright Eduful in a tailored navy blazer"
@@ -73,9 +77,9 @@ export function HeroSection() {
               size="lg"
               className="h-12 bg-foreground px-6 text-background hover:bg-foreground/90"
             >
-              <a href="#contact">
+              <Link to="/contact">
                 Let’s connect <ArrowUpRight weight="duotone" />
-              </a>
+              </Link>
             </Button>
             <Button asChild variant="link" className="text-muted-foreground">
               <a href="#experience">
@@ -100,9 +104,9 @@ export function HeroSection() {
           </a>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             <Button asChild className="h-11 bg-foreground text-background hover:bg-foreground/90">
-              <a href="#contact">
+              <Link to="/contact">
                 Let’s connect <ArrowUpRight weight="duotone" />
-              </a>
+              </Link>
             </Button>
             <Button asChild variant="outline" className="h-11">
               <a href="#experience">
