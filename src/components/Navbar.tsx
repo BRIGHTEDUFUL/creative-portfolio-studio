@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Menu, X, ArrowUpRight } from "@/components/portfolio-icons";
 import { PROFILE } from "@/data/portfolio";
 import { Button } from "@/components/ui/button";
 
 const NAV_LINKS = [
-  { label: "Expertise", href: "#security" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Credentials", href: "#credentials" },
-  { label: "About", href: "#story" },
+  { label: "Expertise", hash: "security" },
+  { label: "Experience", hash: "experience" },
+  { label: "Projects", hash: "projects" },
+  { label: "Credentials", hash: "credentials" },
+  { label: "About", hash: "story" },
 ] as const;
 
 export function Navbar() {
@@ -23,33 +24,36 @@ export function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/90 backdrop-blur-xl">
       <div className="mx-auto grid h-20 max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 sm:flex sm:justify-between sm:px-8">
-        <a
-          href="#home"
+        <Link
+          to="/"
+          hash="home"
           onClick={() => setOpen(false)}
           className="min-w-0 truncate font-heading text-sm font-bold uppercase text-foreground"
         >
           <span className="italic">{PROFILE.firstName}</span>{" "}
           <span className="font-normal text-muted-foreground">{PROFILE.lastName}</span>
           <span className="text-primary">.</span>
-        </a>
+        </Link>
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map((item) => (
             <Button
-              key={item.href}
+              key={item.hash}
               asChild
               variant="ghost"
               size="sm"
               className="text-muted-foreground"
             >
-              <a href={item.href}>{item.label}</a>
+              <Link to="/" hash={item.hash}>
+                {item.label}
+              </Link>
             </Button>
           ))}
         </nav>
         <div className="flex shrink-0 items-center gap-2">
           <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex">
-            <a href="#contact">
+            <Link to="/contact">
               Get in touch <ArrowUpRight weight="duotone" />
-            </a>
+            </Link>
           </Button>
           <Button
             variant="ghost"
@@ -72,20 +76,20 @@ export function Navbar() {
         >
           {NAV_LINKS.map((item) => (
             <Button
-              key={item.href}
+              key={item.hash}
               asChild
               variant="ghost"
               className="flex h-12 w-full justify-start"
             >
-              <a href={item.href} onClick={() => setOpen(false)}>
+              <Link to="/" hash={item.hash} onClick={() => setOpen(false)}>
                 {item.label}
-              </a>
+              </Link>
             </Button>
           ))}
           <Button asChild className="mt-3 h-11 w-full">
-            <a href="#contact" onClick={() => setOpen(false)}>
+            <Link to="/contact" onClick={() => setOpen(false)}>
               Get in touch <ArrowUpRight weight="duotone" />
-            </a>
+            </Link>
           </Button>
         </nav>
       )}

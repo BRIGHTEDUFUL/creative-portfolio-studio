@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, ShieldStar } from "@/components/portfolio-icons";
 import { ASSETS, CAPABILITIES, PROFILE } from "@/data/portfolio";
 import { Button } from "@/components/ui/button";

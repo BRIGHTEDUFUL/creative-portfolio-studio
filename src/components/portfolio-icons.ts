@@ -1,6 +1,7 @@
 // SSR-safe Phosphor exports keep the portfolio's icon language consistent.
 export {
   ArrowDownIcon as ArrowDown,
+  ArrowLeftIcon as ArrowLeft,
   ArrowUpIcon as ArrowUp,
   ArrowUpRightIcon as ArrowUpRight,
   BuildingsIcon as Buildings,
