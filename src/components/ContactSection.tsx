@@ -66,7 +66,7 @@ export function ContactSection() {
             © {new Date().getFullYear()} {PROFILE.name}. All rights reserved.
           </p>
           <div className="flex items-center justify-between gap-6">
-            <span>Cybersecurity Analyst · Co-Founder</span>
+            <span>Cybersecurity Expert · Co-Founder</span>
             <Button asChild variant="ghost" size="icon">
               <a href="#home" aria-label="Back to top" title="Back to top">
                 <ArrowUp weight="duotone" />

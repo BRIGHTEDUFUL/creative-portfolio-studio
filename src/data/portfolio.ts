@@ -18,7 +18,7 @@ export const PROFILE = {
   name: "Bright Eduful",
   firstName: "BRIGHT",
   lastName: "EDUFUL",
-  role: "Co-Founder of Synthxos & Cybersecurity Analyst",
+  role: "Co-Founder of Synthxos & Cybersecurity Expert",
   tagline:
     "Building resilient digital products at Synthxos and defending modern infrastructure through threat analysis, vulnerability management, and incident response.",
   location: "Accra, Ghana",

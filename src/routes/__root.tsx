@@ -79,18 +79,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Bright Eduful — Co-Founder of Synthxos & Cybersecurity Analyst" },
+      { title: "Bright Eduful — Co-Founder of Synthxos & Cybersecurity Expert" },
       {
         name: "description",
         content:
-          "Portfolio of Bright Eduful — Co-Founder of Synthxos and Cybersecurity Analyst specializing in threat analysis, vulnerability management, and incident response.",
+          "Portfolio of Bright Eduful — Co-Founder of Synthxos and Cybersecurity Expert specializing in threat analysis, vulnerability management, and incident response.",
       },
       { name: "author", content: "Bright Eduful" },
-      { property: "og:title", content: "Bright Eduful — Co-Founder of Synthxos & Cybersecurity Analyst" },
+      {
+        property: "og:title",
+        content: "Bright Eduful — Co-Founder of Synthxos & Cybersecurity Expert",
+      },
       {
         property: "og:description",
         content:
-          "Co-Founder of Synthxos and Cybersecurity Analyst safeguarding digital assets through threat hunting, cloud security, and resilient engineering.",
+          "Co-Founder of Synthxos and Cybersecurity Expert safeguarding digital assets through threat hunting, cloud security, and resilient engineering.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

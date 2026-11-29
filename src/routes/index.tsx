@@ -12,20 +12,20 @@ import { ASSETS } from "@/data/portfolio";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Bright Eduful — Co-Founder of Synthxos & Cybersecurity Analyst" },
+      { title: "Bright Eduful — Co-Founder of Synthxos & Cybersecurity Expert" },
       {
         name: "description",
         content:
-          "Portfolio of Bright Eduful — Co-Founder of Synthxos and Cybersecurity Analyst specializing in threat analysis, vulnerability management, and incident response.",
+          "Portfolio of Bright Eduful — Co-Founder of Synthxos and Cybersecurity Expert specializing in threat analysis, vulnerability management, and incident response.",
       },
       {
         property: "og:title",
-        content: "Bright Eduful — Co-Founder of Synthxos & Cybersecurity Analyst",
+        content: "Bright Eduful — Co-Founder of Synthxos & Cybersecurity Expert",
       },
       {
         property: "og:description",
         content:
-          "Co-Founder of Synthxos and Cybersecurity Analyst safeguarding digital assets through threat hunting, cloud security, and resilient engineering.",
+          "Co-Founder of Synthxos and Cybersecurity Expert safeguarding digital assets through threat hunting, cloud security, and resilient engineering.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
