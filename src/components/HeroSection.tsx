@@ -33,17 +33,13 @@ function ExpertiseBadge() {
 export function HeroSection() {
   return (
     <section id="home" className="relative overflow-hidden pt-20">
+      <h1 className="pointer-events-none absolute inset-x-0 top-20 z-20 flex items-start justify-between gap-4 px-5 font-display leading-none text-[clamp(52px,calc((100vw-50px)/4.9),80px)] sm:px-8 sm:text-[92px] md:top-36 md:text-[clamp(70px,calc((100vw-428px)/4.9),128px)] lg:text-[clamp(90px,calc((100vw-518px)/4.9),165px)] xl:text-[clamp(120px,calc((100vw-578px)/4.9),200px)]">
+        <span className="hero-name hero-name-left-enter block text-left">{PROFILE.firstName}</span>
+        <span className="hero-name hero-name-right-enter block text-right">{PROFILE.lastName}</span>
+      </h1>
+
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <div className="relative h-[500px] min-[360px]:h-[540px] sm:h-[570px] md:h-[490px] lg:h-[540px] xl:h-[560px]">
-          <h1 className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-4 font-display text-[56px] leading-none min-[360px]:text-[64px] sm:text-[88px] md:top-16 md:text-[64px] lg:text-[96px] xl:text-[128px]">
-            <span className="hero-name hero-name-left-enter block text-left">
-              {PROFILE.firstName}
-            </span>
-            <span className="hero-name hero-name-right-enter block text-right">
-              {PROFILE.lastName}
-            </span>
-          </h1>
-
           <div className="hero-portrait-enter absolute inset-x-0 top-20 mx-auto w-[320px] max-w-full sm:top-24 sm:w-[380px] md:top-0 md:w-[340px] lg:w-[430px] xl:w-[490px]">
             <img
               src={ASSETS.heroPortrait}
