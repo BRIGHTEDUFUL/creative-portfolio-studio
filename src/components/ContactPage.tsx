@@ -78,11 +78,15 @@ export function ContactPage() {
                   Let’s build & secure what’s next.
                 </h1>
                 <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                  For cybersecurity consulting, Synthxos partnerships, security engineering,
-                  and practical training collaborations.
+                  For cybersecurity consulting, Synthxos partnerships, security engineering, and
+                  practical training collaborations.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <Button asChild size="lg" className="h-12 bg-foreground text-background hover:bg-foreground/90">
+                  <Button
+                    asChild
+                    size="lg"
+                    className="h-12 bg-foreground text-background hover:bg-foreground/90"
+                  >
                     <a href={`mailto:${PROFILE.email}`}>
                       Email Bright <ArrowUpRight weight="duotone" />
                     </a>
@@ -100,7 +104,10 @@ export function ContactPage() {
               </div>
 
               <div className="relative overflow-hidden border border-border/70 bg-card/45 p-5 sm:p-7">
-                <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 opacity-60" />
+                <div
+                  aria-hidden="true"
+                  className="hero-grid pointer-events-none absolute inset-0 opacity-60"
+                />
                 <div className="relative">
                   <div className="flex items-center justify-between gap-4">
                     <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
@@ -153,7 +160,9 @@ export function ContactPage() {
                 {CONVERSATION_TOPICS.map((topic) => (
                   <article key={topic.number} className="bg-background p-6">
                     <span className="font-mono text-xs text-primary">{topic.number}</span>
-                    <h3 className="mt-5 font-heading text-xl font-bold text-foreground">{topic.title}</h3>
+                    <h3 className="mt-5 font-heading text-xl font-bold text-foreground">
+                      {topic.title}
+                    </h3>
                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                       {topic.description}
                     </p>
@@ -176,7 +185,9 @@ export function ContactPage() {
       </main>
       <footer className="relative z-10 border-t border-border/60 px-5 py-6 text-xs text-muted-foreground sm:px-8">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-2 sm:flex-row">
-          <p>© {new Date().getFullYear()} {PROFILE.name}. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} {PROFILE.name}. All rights reserved.
+          </p>
           <p>Cybersecurity Expert · Co-Founder of Synthxos</p>
         </div>
       </footer>
