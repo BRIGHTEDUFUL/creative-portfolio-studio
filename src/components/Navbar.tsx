@@ -28,11 +28,20 @@ export function Navbar() {
           to="/"
           hash="home"
           onClick={() => setOpen(false)}
-          className="min-w-0 truncate font-heading text-sm font-bold uppercase text-foreground"
+          aria-label={`${PROFILE.name} — back to top`}
+          className="group flex min-w-0 items-center gap-3"
         >
-          <span className="italic">{PROFILE.firstName}</span>{" "}
-          <span className="font-normal text-muted-foreground">{PROFILE.lastName}</span>
-          <span className="text-primary">.</span>
+          <span className="hero-badge-mark grid h-10 w-9 shrink-0 place-items-center font-heading text-xs font-bold tracking-wider text-primary transition-transform group-hover:scale-105">
+            BE
+          </span>
+          <span className="hidden min-w-0 flex-col leading-tight min-[360px]:flex">
+            <span className="truncate font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+              Secure by design
+            </span>
+            <span className="truncate font-mono text-[10px] uppercase tracking-[0.22em] text-primary">
+              Defend · Build · Lead
+            </span>
+          </span>
         </Link>
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map((item) => (
