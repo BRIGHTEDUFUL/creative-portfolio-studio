@@ -12,32 +12,27 @@ import { ASSETS, CAPABILITIES, PROFILE } from "@/data/portfolio";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Bright Eduful | Cybersecurity Expert in Accra, Ghana" },
+      { title: "Bright Eduful — Co-Founder of Synthxos & Cybersecurity Expert" },
       {
         name: "description",
         content:
-          "Bright Eduful is a cybersecurity expert in Accra, Ghana and co-founder of Synthxos, specialising in threat analysis, incident response and cloud security.",
+          "Portfolio of Bright Eduful — Co-Founder of Synthxos and Cybersecurity Expert specializing in threat analysis, vulnerability management, and incident response.",
       },
       {
         property: "og:title",
-        content: "Bright Eduful | Cybersecurity Expert in Accra, Ghana",
+        content: "Bright Eduful — Co-Founder of Synthxos & Cybersecurity Expert",
       },
       {
         property: "og:description",
         content:
-          "Bright Eduful is a cybersecurity expert in Accra, Ghana and co-founder of Synthxos, specialising in threat analysis, incident response and cloud security.",
+          "Co-Founder of Synthxos and Cybersecurity Expert safeguarding digital assets through threat hunting, cloud security, and resilient engineering.",
       },
       { property: "og:type", content: "profile" },
       { property: "og:url", content: "/" },
       { name: "twitter:card", content: "summary_large_image" },
       {
-        name: "twitter:description",
-        content:
-          "Bright Eduful is a cybersecurity expert in Accra, Ghana and co-founder of Synthxos, specialising in threat analysis, incident response and cloud security.",
-      },
-      {
         name: "twitter:title",
-        content: "Bright Eduful | Cybersecurity Expert in Accra, Ghana",
+        content: "Bright Eduful — Co-Founder of Synthxos & Cybersecurity Expert",
       },
       {
         name: "keywords",

@@ -5,33 +5,21 @@ import { Navbar } from "@/components/Navbar";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Bright Eduful | Hire a Cybersecurity Expert in Ghana" },
+      { title: "Get in Touch — Bright Eduful" },
       {
         name: "description",
         content:
-          "Get in touch with Bright Eduful for cybersecurity consulting, security assessments, security training or Synthxos projects. Email, phone or LinkedIn.",
+          "Contact Bright Eduful for cybersecurity consulting, security engineering, Synthxos partnerships, and practical security training.",
       },
-      {
-        property: "og:title",
-        content: "Contact Bright Eduful | Hire a Cybersecurity Expert in Ghana",
-      },
+      { property: "og:title", content: "Get in Touch — Bright Eduful" },
       {
         property: "og:description",
         content:
-          "Get in touch with Bright Eduful for cybersecurity consulting, security assessments, security training or Synthxos projects. Email, phone or LinkedIn.",
+          "Start a conversation with Bright Eduful about cybersecurity, product engineering, or security training.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/contact" },
       { name: "twitter:card", content: "summary" },
-      {
-        name: "twitter:title",
-        content: "Contact Bright Eduful | Hire a Cybersecurity Expert in Ghana",
-      },
-      {
-        name: "twitter:description",
-        content:
-          "Get in touch with Bright Eduful for cybersecurity consulting, security assessments, security training or Synthxos projects. Email, phone or LinkedIn.",
-      },
     ],
     links: [{ rel: "canonical", href: "/contact" }],
   }),
