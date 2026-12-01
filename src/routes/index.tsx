@@ -7,7 +7,7 @@ import { ExperienceSection } from "@/components/ExperienceSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { CredentialsSection } from "@/components/CredentialsSection";
 import { ContactSection } from "@/components/ContactSection";
-import { ASSETS } from "@/data/portfolio";
+import { ASSETS, CAPABILITIES, PROFILE } from "@/data/portfolio";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,14 +27,43 @@ export const Route = createFileRoute("/")({
         content:
           "Co-Founder of Synthxos and Cybersecurity Expert safeguarding digital assets through threat hunting, cloud security, and resilient engineering.",
       },
-      { property: "og:type", content: "website" },
+      { property: "og:type", content: "profile" },
+      { property: "og:url", content: "/" },
       { name: "twitter:card", content: "summary_large_image" },
+      {
+        name: "twitter:title",
+        content: "Bright Eduful — Co-Founder of Synthxos & Cybersecurity Expert",
+      },
+      {
+        name: "keywords",
+        content:
+          "Bright Eduful, cybersecurity expert Ghana, Synthxos co-founder, threat analysis, incident response, vulnerability management, SOC analyst Accra",
+      },
       ...(ASSETS.heroPortrait.startsWith("https://")
         ? [
             { property: "og:image", content: ASSETS.heroPortrait },
             { name: "twitter:image", content: ASSETS.heroPortrait },
           ]
         : []),
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: PROFILE.name,
+          jobTitle: "Cybersecurity Expert",
+          description: PROFILE.tagline,
+          email: `mailto:${PROFILE.email}`,
+          address: { "@type": "PostalAddress", addressLocality: "Accra", addressCountry: "GH" },
+          alumniOf: { "@type": "CollegeOrUniversity", name: PROFILE.education.school },
+          worksFor: { "@type": "Organization", name: "Synthxos", url: PROFILE.synthxosUrl },
+          sameAs: [PROFILE.linkedin, PROFILE.synthxosUrl],
+          knowsAbout: CAPABILITIES.map((c) => c.label),
+        }),
+      },
     ],
   }),
   component: Index,

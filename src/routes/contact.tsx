@@ -18,8 +18,10 @@ export const Route = createFileRoute("/contact")({
           "Start a conversation with Bright Eduful about cybersecurity, product engineering, or security training.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "/contact" },
       { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: "/contact" }],
   }),
   component: ContactRoute,
 });
