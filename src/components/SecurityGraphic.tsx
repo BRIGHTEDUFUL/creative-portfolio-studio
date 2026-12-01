@@ -64,7 +64,7 @@ function Label({
   x: number;
   y: number;
   children: string;
-  tone?: string;
+  tone?: string | undefined;
   size?: number;
 }) {
   return (
@@ -132,7 +132,7 @@ function CtfSketch() {
       {/* flag input */}
       <path d="M46 152H226V170H46Z" strokeWidth="1.2" />
       <Label x={52} y={164} tone="text-signal" size={7.5}>
-        GCTU{"{"}fl4g_c4ptur3d{"}"}
+        {"GCTU{fl4g_c4ptur3d}"}
       </Label>
       <path d="M232 152H252V170H232Z" className="text-primary" strokeWidth="1.3" />
       <path d="M238 161h9m-3-3 3 3-3 3" className="text-primary" />
