@@ -31,8 +31,14 @@ export function Navbar() {
           aria-label={`${PROFILE.name} — back to top`}
           className="group flex min-w-0 items-center gap-3"
         >
-          <span className="hero-badge-mark grid h-10 w-9 shrink-0 place-items-center font-heading text-xs font-bold tracking-wider text-primary transition-transform group-hover:scale-105">
-            BE
+          <span className="relative shrink-0">
+            <span className="nav-mark grid h-11 w-10 place-items-center font-display text-lg leading-none tracking-[0.06em] transition-transform duration-300 group-hover:rotate-[30deg]">
+              <span className="transition-transform duration-300 group-hover:-rotate-[30deg]">
+                <span className="text-foreground">B</span>
+                <span className="text-primary">E</span>
+              </span>
+            </span>
+            <span className="absolute -right-0.5 bottom-1 h-2 w-2 rounded-full bg-signal ring-2 ring-background motion-safe:animate-pulse" />
           </span>
           <span className="hidden min-w-0 flex-col leading-tight min-[360px]:flex">
             <span className="truncate font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
