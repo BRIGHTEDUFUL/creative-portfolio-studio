@@ -60,7 +60,7 @@ export const Route = createFileRoute("/")({
           address: { "@type": "PostalAddress", addressLocality: "Accra", addressCountry: "GH" },
           alumniOf: { "@type": "CollegeOrUniversity", name: PROFILE.education.school },
           worksFor: { "@type": "Organization", name: "Synthxos", url: PROFILE.synthxosUrl },
-          sameAs: [PROFILE.linkedin, PROFILE.synthxosUrl],
+          sameAs: [PROFILE.linkedin, PROFILE.github, PROFILE.synthxosUrl],
           knowsAbout: CAPABILITIES.map((c) => c.label),
         }),
       },

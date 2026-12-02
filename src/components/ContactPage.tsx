@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
   ArrowUpRight,
+  Github,
   Linkedin,
   Mail,
   MapPin,
@@ -33,6 +34,14 @@ const CONTACT_METHODS = [
     detail: "Connect professionally",
     href: PROFILE.linkedin,
     icon: Linkedin,
+    external: true,
+  },
+  {
+    label: "GitHub",
+    value: "BRIGHTEDUFUL",
+    detail: "Explore security projects & code",
+    href: PROFILE.github,
+    icon: Github,
     external: true,
   },
 ] as const;

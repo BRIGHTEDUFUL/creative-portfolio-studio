@@ -25,6 +25,7 @@ export const PROFILE = {
   email: "brighteduful22@gmail.com",
   phone: "+233 24 525 1204",
   linkedin: "https://linkedin.com/in/brighteduful",
+  github: "https://github.com/BRIGHTEDUFUL",
   synthxosUrl: "https://www.synthxos.com/",
   education: {
     degree: "BSc Cybersecurity",

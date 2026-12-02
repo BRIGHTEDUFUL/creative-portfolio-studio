@@ -9,6 +9,7 @@ export {
   CrosshairIcon as Crosshair,
   EnvelopeSimpleIcon as Mail,
   FlagPennantIcon as Flag,
+  GithubLogoIcon as Github,
   GraduationCapIcon as GraduationCap,
   LinkedinLogoIcon as Linkedin,
   ListIcon as Menu,

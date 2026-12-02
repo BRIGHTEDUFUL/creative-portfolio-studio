@@ -1,4 +1,11 @@
-import { Mail, Phone, MapPin, ArrowUpRight, ArrowUp } from "@/components/portfolio-icons";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  ArrowUpRight,
+  ArrowUp,
+  Github,
+} from "@/components/portfolio-icons";
 import { PROFILE } from "@/data/portfolio";
 import { Button } from "@/components/ui/button";
 
@@ -56,6 +63,11 @@ export function ContactSection() {
               <Button asChild variant="outline" size="sm">
                 <a href={PROFILE.linkedin} target="_blank" rel="noreferrer">
                   LinkedIn <ArrowUpRight weight="duotone" />
+                </a>
+              </Button>
+              <Button asChild variant="outline" size="sm">
+                <a href={PROFILE.github} target="_blank" rel="noreferrer">
+                  GitHub <ArrowUpRight weight="duotone" />
                 </a>
               </Button>
             </div>
