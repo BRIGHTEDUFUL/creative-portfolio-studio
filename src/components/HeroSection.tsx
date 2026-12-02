@@ -39,17 +39,18 @@ export function HeroSection() {
       </h1>
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="relative h-[500px] min-[360px]:h-[540px] sm:h-[570px] md:h-[490px] lg:h-[540px] xl:h-[560px]">
+        <div className="group relative h-[500px] min-[360px]:h-[540px] sm:h-[570px] md:h-[490px] lg:h-[540px] xl:h-[560px]">
           <div
             aria-hidden="true"
-            className="hero-glow pointer-events-none absolute left-1/2 top-24 h-[380px] w-[380px] -translate-x-1/2 sm:top-28 md:top-6 md:h-[440px] md:w-[440px] lg:h-[540px] lg:w-[540px]"
+            className="hero-glow glow-boost pointer-events-none absolute left-1/2 top-24 h-[380px] w-[380px] -translate-x-1/2 sm:top-28 md:top-6 md:h-[440px] md:w-[440px] lg:h-[540px] lg:w-[540px]"
           />
           <div className="hero-portrait-enter absolute inset-x-0 top-20 mx-auto w-[320px] max-w-full sm:top-24 sm:w-[380px] md:top-0 md:w-[340px] lg:w-[430px] xl:w-[490px]">
             <img
               src={ASSETS.heroPortrait}
               alt="Bright Eduful in a tailored navy blazer"
               fetchPriority="high"
-              className="cutout-fade aspect-[5/6] w-full object-cover object-top"
+              tabIndex={-1}
+              className="portrait-interactive cutout-fade aspect-[5/6] w-full object-cover object-top"
             />
           </div>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent" />
