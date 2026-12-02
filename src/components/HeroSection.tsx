@@ -40,6 +40,10 @@ export function HeroSection() {
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <div className="relative h-[500px] min-[360px]:h-[540px] sm:h-[570px] md:h-[490px] lg:h-[540px] xl:h-[560px]">
+          <div
+            aria-hidden="true"
+            className="hero-glow pointer-events-none absolute left-1/2 top-24 h-[380px] w-[380px] -translate-x-1/2 sm:top-28 md:top-6 md:h-[440px] md:w-[440px] lg:h-[540px] lg:w-[540px]"
+          />
           <div className="hero-portrait-enter absolute inset-x-0 top-20 mx-auto w-[320px] max-w-full sm:top-24 sm:w-[380px] md:top-0 md:w-[340px] lg:w-[430px] xl:w-[490px]">
             <img
               src={ASSETS.heroPortrait}
@@ -71,7 +75,7 @@ export function HeroSection() {
             <Button
               asChild
               size="lg"
-              className="h-12 bg-foreground px-6 text-background hover:bg-foreground/90"
+              className="cta-lift h-12 bg-foreground px-6 text-background hover:bg-foreground/90"
             >
               <Link to="/contact">
                 Let’s connect <ArrowUpRight weight="duotone" />
