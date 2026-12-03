@@ -116,6 +116,7 @@ export function Navbar() {
           </Button>
         </nav>
       )}
+      <div aria-hidden="true" className="scroll-progress absolute inset-x-0 bottom-0 h-px" />
     </header>
   );
 }
