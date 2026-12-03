@@ -7,7 +7,7 @@ export function SecurityGraphic({ variant }: SecurityGraphicProps) {
   return (
     <div
       aria-hidden="true"
-      className="project-sketch relative h-52 overflow-hidden border-b border-border/60"
+      className="project-sketch relative h-56 overflow-hidden sm:h-60 border-b border-border/60"
     >
       <svg
         viewBox="0 0 360 208"
@@ -17,7 +17,7 @@ export function SecurityGraphic({ variant }: SecurityGraphicProps) {
         <defs>
           <filter id="sketch-rough">
             <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" />
-            <feDisplacementMap in="SourceGraphic" scale="2.6" />
+            <feDisplacementMap in="SourceGraphic" scale="1.3" />
           </filter>
         </defs>
         <g
@@ -25,10 +25,10 @@ export function SecurityGraphic({ variant }: SecurityGraphicProps) {
           stroke="currentColor"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="text-foreground/70"
+          className="text-foreground/80"
         >
           {/* window frame shared by all mockups */}
-          <path d="M34 26H326V186H34Z" strokeWidth="1.6" />
+          <path d="M34 26H326V186H34Z" strokeWidth="1.6" fill="currentColor" fillOpacity={0.025} />
           <path d="M36 24H324M32 184H328" strokeWidth="0.6" opacity="0.5" />
           <path d="M34 44H326" strokeWidth="1.2" />
           <g className="text-primary">
@@ -59,7 +59,7 @@ function Label({
   y,
   children,
   tone = "text-muted-foreground",
-  size = 7,
+  size = 8,
 }: {
   x: number;
   y: number;
@@ -92,7 +92,7 @@ function Note({ x, y, text, arrow }: { x: number; y: number; text: string; arrow
         strokeLinecap="round"
         markerEnd=""
       />
-      <text x={x} y={y} fill="currentColor" className="font-sketch" style={{ fontSize: 13 }}>
+      <text x={x} y={y} fill="currentColor" className="font-sketch" style={{ fontSize: 15 }}>
         {text}
       </text>
     </g>
@@ -118,9 +118,9 @@ function CtfSketch() {
         const y = 54 + Math.floor(i / 3) * 44;
         return (
           <g key={cat} className={solved ? "text-signal" : undefined}>
-            <path d={`M${x} ${y}H${x + 56}V${y + 36}H${x}Z`} strokeWidth="1.3" />
+            <path d={`M${x} ${y}H${x + 56}V${y + 36}H${x}Z`} strokeWidth="1.3" fill="currentColor" fillOpacity={solved ? 0.08 : 0.03} />
             {solved && <path d={`M${x + 44} ${y + 8}l3 3 6-7`} strokeWidth="1.4" />}
-            <Label x={x + 6} y={y + 14} tone="text-foreground/80" size={6.5}>
+            <Label x={x + 6} y={y + 14} tone="text-foreground/80" size={8}>
               {cat}
             </Label>
             <Label x={x + 6} y={y + 29} tone="text-primary" size={10}>
@@ -131,19 +131,19 @@ function CtfSketch() {
       })}
       {/* flag input */}
       <path d="M46 152H226V170H46Z" strokeWidth="1.2" />
-      <Label x={52} y={164} tone="text-signal" size={7.5}>
+      <Label x={52} y={164} tone="text-signal" size={8}>
         {"GCTU{fl4g_c4ptur3d}"}
       </Label>
       <path d="M232 152H252V170H232Z" className="text-primary" strokeWidth="1.3" />
       <path d="M238 161h9m-3-3 3 3-3 3" className="text-primary" />
       {/* leaderboard */}
       <path d="M248 54V140" strokeWidth="0.8" opacity="0.5" />
-      <Label x={256} y={62} tone="text-foreground/80" size={7}>
+      <Label x={256} y={62} tone="text-foreground/80" size={8}>
         SCOREBOARD
       </Label>
       {[86, 70, 52, 38].map((w, i) => (
         <g key={w}>
-          <Label x={256} y={80 + i * 16} size={6.5}>{`#${i + 1}`}</Label>
+          <Label x={256} y={80 + i * 16} size={8}>{`#${i + 1}`}</Label>
           <path
             d={`M270 ${77 + i * 16}H${270 + w * 0.5}`}
             strokeWidth="4"
@@ -169,10 +169,10 @@ function ScannerSketch() {
       <Label x={80} y={38}>
         ~/scanner — python
       </Label>
-      <Label x={46} y={60} tone="text-signal" size={7.5}>
+      <Label x={46} y={60} tone="text-signal" size={8}>
         $ python scan.py --target 10.0.0.0/24
       </Label>
-      <Label x={46} y={74} size={6.5}>
+      <Label x={46} y={74} size={8}>
         PORT STATE SERVICE
       </Label>
       {rows.map(([port, state, svc, risk], i) => (
@@ -181,14 +181,14 @@ function ScannerSketch() {
             x={46}
             y={90 + i * 14}
             tone={risk ? "text-primary" : "text-foreground/80"}
-            size={7}
+            size={8}
           >
             {`${port.padEnd(11)} ${state.padEnd(10)} ${svc}`}
           </Label>
         </g>
       ))}
-      <path d="M42 136H190V148H42Z" className="text-primary" strokeWidth="1.3" />
-      <Label x={46} y={174} tone="text-signal" size={7}>
+      <path d="M42 124H200V136H42Z" className="text-primary" strokeWidth="1.3" />
+      <Label x={46} y={174} tone="text-signal" size={8}>
         ✓ 254 hosts · 3 findings
       </Label>
       {/* network sketch */}
@@ -218,7 +218,7 @@ function SiemSketch() {
       <Label x={80} y={38}>
         siem / threat-hunting
       </Label>
-      <Label x={46} y={60} tone="text-foreground/80" size={7}>
+      <Label x={46} y={60} tone="text-foreground/80" size={8}>
         EVENTS / HOUR
       </Label>
       <path d="M46 132H210" strokeWidth="1" opacity="0.6" />
@@ -238,12 +238,12 @@ function SiemSketch() {
       />
       {/* query bar */}
       <path d="M46 146H210V162H46Z" strokeWidth="1.1" />
-      <Label x={52} y={157} tone="text-signal" size={6.5}>
+      <Label x={52} y={157} tone="text-signal" size={8}>
         index=fw action=blocked | stats
       </Label>
       {/* alerts list */}
       <path d="M222 54V172" strokeWidth="0.8" opacity="0.5" />
-      <Label x={230} y={62} tone="text-foreground/80" size={7}>
+      <Label x={230} y={62} tone="text-foreground/80" size={8}>
         ALERTS
       </Label>
       {[
@@ -252,8 +252,8 @@ function SiemSketch() {
         ["LOW", "geo login", "text-signal"],
       ].map(([sev, name, tone], i) => (
         <g key={sev} className={tone}>
-          <path d={`M230 ${72 + i * 26}h88v20h-88z`} strokeWidth="1.1" />
-          <Label x={236} y={84 + i * 26} tone={tone} size={6.5}>{`${sev} · ${name}`}</Label>
+          <path d={`M230 ${72 + i * 26}h88v20h-88z`} strokeWidth="1.1" fill="currentColor" fillOpacity={0.08} />
+          <Label x={236} y={84 + i * 26} tone={tone} size={8}>{`${sev} · ${name}`}</Label>
         </g>
       ))}
     </>
