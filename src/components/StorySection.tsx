@@ -37,8 +37,8 @@ export function StorySection() {
           transition={{ duration: 0.6 }}
           className="mb-14"
         >
-          <p className="font-mono text-xs tracking-[0.2em] uppercase text-primary">My story</p>
-          <h2 className="font-heading mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
+          <p className="eyebrow">My story</p>
+          <h2 className="mt-3 font-heading text-3xl font-bold text-foreground sm:text-5xl">
             The person behind the work
           </h2>
         </motion.div>
@@ -80,7 +80,7 @@ export function StorySection() {
                   transition={{ duration: 0.8, delay: 0.15 }}
                   className={flip ? "md:order-1" : ""}
                 >
-                  <p className="font-mono text-xs tracking-[0.2em] uppercase text-primary">
+                  <p className="eyebrow">
                     {ch.kicker}
                   </p>
                   <h3 className="font-heading mt-3 text-2xl font-bold text-foreground sm:text-4xl">

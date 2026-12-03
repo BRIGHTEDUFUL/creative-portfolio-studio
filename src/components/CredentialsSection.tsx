@@ -6,7 +6,7 @@ export function CredentialsSection() {
     <section id="credentials" className="border-t border-border/60 px-5 py-16 sm:px-8 sm:py-24">
       <div className="mx-auto max-w-6xl">
         <div className="mb-10">
-          <p className="font-mono text-xs uppercase text-primary">Education & credentials</p>
+          <p className="eyebrow">Education & credentials</p>
           <h2 className="mt-3 font-heading text-3xl font-bold text-foreground sm:text-5xl">
             The foundation behind the work
           </h2>

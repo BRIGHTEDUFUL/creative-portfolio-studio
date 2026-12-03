@@ -48,7 +48,7 @@ export function SecuritySection() {
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <div>
-            <p className="font-mono text-xs uppercase text-primary">Cybersecurity & engineering</p>
+            <p className="eyebrow">Cybersecurity & engineering</p>
             <h2 className="mt-3 max-w-2xl font-heading text-3xl font-bold text-foreground sm:text-5xl">
               A security-first mindset.
               <br />

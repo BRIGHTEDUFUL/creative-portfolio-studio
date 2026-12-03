@@ -15,7 +15,7 @@ export function ContactSection() {
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <div>
-            <p className="font-mono text-xs uppercase text-primary">Get in touch</p>
+            <p className="eyebrow">Get in touch</p>
             <h2 className="mt-3 max-w-2xl font-heading text-3xl font-bold leading-tight text-foreground sm:text-5xl">
               Let’s build & secure
               <br />

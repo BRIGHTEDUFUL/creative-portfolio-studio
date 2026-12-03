@@ -14,10 +14,10 @@ export function ProjectsSection() {
           transition={{ duration: 0.6 }}
           className="mb-10"
         >
-          <p className="font-mono text-xs tracking-[0.2em] uppercase text-primary">
+          <p className="eyebrow">
             Selected Security Work
           </p>
-          <h2 className="font-heading mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
+          <h2 className="mt-2 font-heading text-3xl font-bold text-foreground sm:text-5xl">
             Featured Projects
           </h2>
         </motion.div>

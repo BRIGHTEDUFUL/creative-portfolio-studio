@@ -8,7 +8,7 @@ export function ExperienceSection() {
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-xs uppercase text-primary">
+            <p className="eyebrow">
               Leadership & professional experience
             </p>
             <h2 className="mt-3 font-heading text-3xl font-bold text-foreground sm:text-5xl">
