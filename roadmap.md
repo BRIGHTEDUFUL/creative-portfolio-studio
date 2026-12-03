@@ -5,3 +5,5 @@
 - [x] Verify contact navigation, hero motion, reduced motion, and responsive layouts.
 - [x] Keep other sections on the main portfolio; no additional pages selected.
 - [x] Finishing touches: breathing orange glow behind portrait, CTA hover lift.
+- [x] Refine the top-left signature with clearer hierarchy and restrained interaction.
+- [x] Verify the signature, contact navigation, and small-screen menu.

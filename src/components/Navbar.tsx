@@ -29,23 +29,31 @@ export function Navbar() {
           hash="home"
           onClick={() => setOpen(false)}
           aria-label={`${PROFILE.name} — back to top`}
-          className="group flex min-w-0 items-center gap-3"
+          className="nav-signature group flex min-w-0 items-center gap-3"
         >
-          <span className="relative shrink-0">
-            <span className="nav-mark grid h-11 w-10 place-items-center font-display text-lg leading-none tracking-[0.06em] transition-transform duration-300 group-hover:rotate-[30deg]">
-              <span className="transition-transform duration-300 group-hover:-rotate-[30deg]">
+          <span
+            aria-hidden="true"
+            className="nav-emblem relative grid h-12 w-11 shrink-0 place-items-center"
+          >
+            <span className="nav-mark grid h-12 w-11 place-items-center font-display text-2xl leading-none">
+              <span>
                 <span className="text-foreground">B</span>
                 <span className="text-primary">E</span>
               </span>
             </span>
-            <span className="absolute -right-0.5 bottom-1 h-2 w-2 rounded-full bg-signal ring-2 ring-background motion-safe:animate-pulse" />
           </span>
-          <span className="hidden min-w-0 flex-col leading-tight min-[360px]:flex">
-            <span className="truncate font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+          <span className="flex min-w-0 flex-col gap-1 border-l border-primary/25 pl-3 leading-none">
+            <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-muted-foreground sm:text-[9px]">
               Secure by design
             </span>
-            <span className="truncate font-mono text-[10px] uppercase tracking-[0.22em] text-primary">
-              Defend · Build · Lead
+            <span className="flex items-center gap-1.5 whitespace-nowrap font-display text-base text-foreground sm:gap-2 sm:text-xl">
+              <span>Defend</span>
+              <span aria-hidden="true" className="h-1 w-1 rotate-45 bg-primary" />
+              <span className="sr-only">, </span>
+              <span>Build</span>
+              <span aria-hidden="true" className="h-1 w-1 rotate-45 bg-primary" />
+              <span className="sr-only">, </span>
+              <span>Lead</span>
             </span>
           </span>
         </Link>
