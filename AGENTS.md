@@ -36,5 +36,6 @@ use the editor.
 - Keep professional engagements and professional training grouped separately using the experience `kind` field, so concise role titles do not imply training was employment.
 - Use a shared content width and in-page section anchors with a fixed-header scroll offset, so navigation reveals full section headings across screen sizes.
 - Portfolio icons use the shared SSR-safe Phosphor export module; project schematics live in SecurityGraphic so their visual language remains consistent without implying real system screenshots.
+- Sketch filters use unique per-instance IDs and user-space bounds so repeated drawings and zero-height or zero-width chart strokes render reliably.
 - Keep the dedicated contact experience at /contact using ContactPage and shared profile details, so contact links and portfolio facts stay consistent.
 - Define hero entrance animations in the shared stylesheet and disable them under prefers-reduced-motion, so the cinematic composition remains accessible without motion.

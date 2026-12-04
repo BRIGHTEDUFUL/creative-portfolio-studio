@@ -7,3 +7,8 @@
 - [x] Finishing touches: breathing orange glow behind portrait, CTA hover lift.
 - [x] Refine the top-left signature with clearer hierarchy and restrained interaction.
 - [x] Verify the signature, contact navigation, and small-screen menu.
+
+## Featured Projects refinement
+
+- [x] Correct the sketch filter so scoreboard and chart lines render reliably.
+- [x] Verify all three drawings, scanner highlight, and phone layouts.

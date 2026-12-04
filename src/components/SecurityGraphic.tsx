@@ -1,26 +1,35 @@
+import { useId } from "react";
+
 type SecurityGraphicProps = {
   variant: "Flag" | "ScanSearch" | "Radar";
 };
 
 // Hand-sketched mockups of each project, illustrative only, not screenshots of live systems.
 export function SecurityGraphic({ variant }: SecurityGraphicProps) {
+  const roughFilterId = `sketch-rough-${useId().replace(/:/g, "")}`;
+
   return (
     <div
       aria-hidden="true"
       className="project-sketch relative h-56 overflow-hidden sm:h-60 border-b border-border/60"
     >
-      <svg
-        viewBox="0 0 360 208"
-        preserveAspectRatio="xMidYMid meet"
-        className="h-full w-full [&_circle]:[filter:url(#sketch-rough)] [&_path]:[filter:url(#sketch-rough)]"
-      >
+      <svg viewBox="0 0 360 208" preserveAspectRatio="xMidYMid meet" className="h-full w-full">
         <defs>
-          <filter id="sketch-rough">
+          <filter
+            id={roughFilterId}
+            filterUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="360"
+            height="208"
+          >
             <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" />
             <feDisplacementMap in="SourceGraphic" scale="1.3" />
           </filter>
         </defs>
+        <style>{`#${roughFilterId}-drawing path, #${roughFilterId}-drawing circle { filter: url(#${roughFilterId}); }`}</style>
         <g
+          id={`${roughFilterId}-drawing`}
           fill="none"
           stroke="currentColor"
           strokeLinecap="round"
@@ -118,7 +127,12 @@ function CtfSketch() {
         const y = 54 + Math.floor(i / 3) * 44;
         return (
           <g key={cat} className={solved ? "text-signal" : undefined}>
-            <path d={`M${x} ${y}H${x + 56}V${y + 36}H${x}Z`} strokeWidth="1.3" fill="currentColor" fillOpacity={solved ? 0.08 : 0.03} />
+            <path
+              d={`M${x} ${y}H${x + 56}V${y + 36}H${x}Z`}
+              strokeWidth="1.3"
+              fill="currentColor"
+              fillOpacity={solved ? 0.08 : 0.03}
+            />
             {solved && <path d={`M${x + 44} ${y + 8}l3 3 6-7`} strokeWidth="1.4" />}
             <Label x={x + 6} y={y + 14} tone="text-foreground/80" size={8}>
               {cat}
@@ -252,7 +266,12 @@ function SiemSketch() {
         ["LOW", "geo login", "text-signal"],
       ].map(([sev, name, tone], i) => (
         <g key={sev} className={tone}>
-          <path d={`M230 ${72 + i * 26}h88v20h-88z`} strokeWidth="1.1" fill="currentColor" fillOpacity={0.08} />
+          <path
+            d={`M230 ${72 + i * 26}h88v20h-88z`}
+            strokeWidth="1.1"
+            fill="currentColor"
+            fillOpacity={0.08}
+          />
           <Label x={236} y={84 + i * 26} tone={tone} size={8}>{`${sev} · ${name}`}</Label>
         </g>
       ))}
