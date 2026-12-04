@@ -12,3 +12,5 @@
 
 - [x] Correct the sketch filter so scoreboard and chart lines render reliably.
 - [x] Verify all three drawings, scanner highlight, and phone layouts.
+- [x] Redraw the three projects as detailed, layered interface studies with crisp data marks and restrained sketch accents.
+- [x] Verify updated graphics on desktop and phones, including hover and reduced motion.

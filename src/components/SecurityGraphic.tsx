@@ -1,63 +1,96 @@
 import { useId } from "react";
+import type { ReactNode } from "react";
 
 type SecurityGraphicProps = {
   variant: "Flag" | "ScanSearch" | "Radar";
 };
 
-// Hand-sketched mockups of each project, illustrative only, not screenshots of live systems.
-export function SecurityGraphic({ variant }: SecurityGraphicProps) {
-  const roughFilterId = `sketch-rough-${useId().replace(/:/g, "")}`;
+const STUDIES = {
+  Flag: { number: "01", title: "CHALLENGE PLATFORM", note: "built from the ground up" },
+  ScanSearch: { number: "02", title: "NETWORK RECONNAISSANCE", note: "trace the exposure" },
+  Radar: { number: "03", title: "THREAT INVESTIGATION", note: "find the signal" },
+};
 
+// Purpose-built interface studies, not screenshots or real operational data.
+export function SecurityGraphic({ variant }: SecurityGraphicProps) {
+  const id = `project-study-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const study = STUDIES[variant];
   return (
     <div
       aria-hidden="true"
-      className="project-sketch relative h-56 overflow-hidden sm:h-60 border-b border-border/60"
+      className="project-sketch relative aspect-[11/7] w-full overflow-hidden border-b border-border/60"
     >
-      <svg viewBox="0 0 360 208" preserveAspectRatio="xMidYMid meet" className="h-full w-full">
+      <svg
+        viewBox="0 0 440 280"
+        className="project-study h-full w-full"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <defs>
-          <filter
-            id={roughFilterId}
-            filterUnits="userSpaceOnUse"
-            x="0"
-            y="0"
-            width="360"
-            height="208"
-          >
-            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" />
-            <feDisplacementMap in="SourceGraphic" scale="1.3" />
+          <filter id={id} filterUnits="userSpaceOnUse" x="0" y="0" width="440" height="280">
+            <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" />
+            <feDisplacementMap in="SourceGraphic" scale="0.65" />
           </filter>
         </defs>
-        <style>{`#${roughFilterId}-drawing path, #${roughFilterId}-drawing circle { filter: url(#${roughFilterId}); }`}</style>
-        <g
-          id={`${roughFilterId}-drawing`}
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="text-foreground/80"
-        >
-          {/* window frame shared by all mockups */}
-          <path d="M34 26H326V186H34Z" strokeWidth="1.6" fill="currentColor" fillOpacity={0.025} />
-          <path d="M36 24H324M32 184H328" strokeWidth="0.6" opacity="0.5" />
-          <path d="M34 44H326" strokeWidth="1.2" />
-          <g className="text-primary">
-            <circle cx="46" cy="35" r="3" />
-            <circle cx="57" cy="35" r="3" />
-            <circle cx="68" cy="35" r="3" />
-          </g>
-          {variant === "Flag" && <CtfSketch />}
-          {variant === "ScanSearch" && <ScannerSketch />}
-          {variant === "Radar" && <SiemSketch />}
+        <g className="text-muted-foreground/35" strokeWidth="0.7">
+          <path d="M14 38h10m-5-5v10M416 38h10m-5-5v10M14 244h10m-5-5v10M416 244h10m-5-5v10" />
+          <path d="M26 30h388M26 27v6m388-6v6" strokeDasharray="2 4" />
         </g>
-        {variant === "Flag" && (
-          <Note x={248} y={14} text="solo build ✦" arrow="M266 18C292 10 310 22 300 58" />
-        )}
-        {variant === "ScanSearch" && (
-          <Note x={232} y={202} text="exposure found!" arrow="M246 192C222 196 214 176 226 160" />
-        )}
-        {variant === "Radar" && (
-          <Note x={232} y={202} text="anomaly spike" arrow="M244 192C220 190 222 104 236 92" />
-        )}
+        <Label x={26} y={19} size={9}>{`${study.number} / ${study.title}`}</Label>
+        <Label x={414} y={19} size={9} anchor="end">
+          INTERFACE STUDY
+        </Label>
+        <g filter={`url(#${id})`} className="text-muted-foreground/20" strokeWidth="0.9">
+          <path d="M34 48H422V250H34Z" />
+          <path d="M26 244l8 6m380-6 8 6" />
+        </g>
+        <rect
+          x="26"
+          y="38"
+          width="388"
+          height="206"
+          rx="5"
+          className="fill-background stroke-foreground/25"
+        />
+        <path d="M26 65h388" className="text-foreground/15" />
+        <g className="text-muted-foreground/55">
+          {[39, 49, 59].map((x) => (
+            <circle key={x} cx={x} cy="51" r="2.2" fill="currentColor" stroke="none" />
+          ))}
+        </g>
+        <Label x={77} y={55} size={9} tone="text-foreground/75">
+          {variant === "Flag"
+            ? "ACS / Capture the Flag"
+            : variant === "ScanSearch"
+              ? "recon / network scanner"
+              : "security / investigation workspace"}
+        </Label>
+        {variant === "Flag" && <CtfStudy />}
+        {variant === "ScanSearch" && <ScannerStudy />}
+        {variant === "Radar" && <SiemStudy />}
+        <g className="text-primary/80" filter={`url(#${id})`} strokeWidth="1.1">
+          <path
+            d={
+              variant === "Flag"
+                ? "M273 256q-32 10-54-8m0 0 3 6m-3-6 7 1"
+                : variant === "ScanSearch"
+                  ? "M279 259q40 4 65-19m0 0-7 1m7-1-1 6"
+                  : "M267 258q-24-7-31-33m0 0-3 7m3-7 6 4"
+            }
+          />
+        </g>
+        <text
+          x="30"
+          y="269"
+          fontSize="17"
+          stroke="none"
+          fill="currentColor"
+          className="font-sketch text-primary"
+        >
+          {study.note}
+        </text>
       </svg>
     </div>
   );
@@ -68,213 +101,277 @@ function Label({
   y,
   children,
   tone = "text-muted-foreground",
-  size = 8,
+  size = 10,
+  anchor = "start",
 }: {
   x: number;
   y: number;
-  children: string;
-  tone?: string | undefined;
+  children: ReactNode;
+  tone?: string;
   size?: number;
+  anchor?: "start" | "end";
 }) {
   return (
     <text
       x={x}
       y={y}
+      fontSize={size}
+      textAnchor={anchor}
       stroke="none"
       fill="currentColor"
       className={`${tone} font-mono`}
-      style={{ fontSize: size, whiteSpace: "pre" }}
     >
       {children}
     </text>
   );
 }
 
-function Note({ x, y, text, arrow }: { x: number; y: number; text: string; arrow: string }) {
-  return (
-    <g className="text-primary">
-      <path
-        d={arrow}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-        markerEnd=""
-      />
-      <text x={x} y={y} fill="currentColor" className="font-sketch" style={{ fontSize: 15 }}>
-        {text}
-      </text>
-    </g>
-  );
-}
-
-function CtfSketch() {
+function CtfStudy() {
   const tiles = [
-    ["WEB", "100", true],
-    ["CRYPTO", "200", true],
-    ["PWN", "300", false],
-    ["FORENSICS", "150", false],
-    ["OSINT", "100", true],
-    ["REV", "400", false],
-  ] as const;
+    { label: "WEB", pts: "100", solved: true },
+    { label: "CRYPTO", pts: "200", solved: true },
+    { label: "FORENSICS", pts: "150", solved: false },
+    { label: "OSINT", pts: "100", solved: true },
+  ];
   return (
     <>
-      <Label x={80} y={38} tone="text-muted-foreground">
-        ctf.gctu / challenges
+      <Label x={40} y={85} size={11} tone="text-foreground">
+        Challenge arena
       </Label>
-      {tiles.map(([cat, pts, solved], i) => {
-        const x = 46 + (i % 3) * 64;
-        const y = 54 + Math.floor(i / 3) * 44;
+      <Label x={40} y={99} size={9}>
+        Explore · solve · capture
+      </Label>
+      {tiles.map((tile, i) => {
+        const x = 40 + (i % 2) * 116;
+        const y = 110 + Math.floor(i / 2) * 46;
         return (
-          <g key={cat} className={solved ? "text-signal" : undefined}>
-            <path
-              d={`M${x} ${y}H${x + 56}V${y + 36}H${x}Z`}
-              strokeWidth="1.3"
-              fill="currentColor"
-              fillOpacity={solved ? 0.08 : 0.03}
+          <g key={tile.label}>
+            <rect
+              x={x}
+              y={y}
+              width="106"
+              height="38"
+              rx="3"
+              className={
+                tile.solved
+                  ? "fill-signal/5 stroke-signal/35"
+                  : "fill-secondary/40 stroke-foreground/15"
+              }
             />
-            {solved && <path d={`M${x + 44} ${y + 8}l3 3 6-7`} strokeWidth="1.4" />}
-            <Label x={x + 6} y={y + 14} tone="text-foreground/80" size={8}>
-              {cat}
+            <path
+              d={`M${x + 9} ${y + 9}h7m-7 4h4`}
+              className={tile.solved ? "text-signal" : "text-data"}
+            />
+            <Label x={x + 24} y={y + 15} size={10} tone="text-foreground">
+              {tile.label}
             </Label>
-            <Label x={x + 6} y={y + 29} tone="text-primary" size={10}>
-              {pts}
-            </Label>
+            <Label x={x + 9} y={y + 29} size={9}>{`${tile.pts} pts`}</Label>
+            {tile.solved ? (
+              <path d={`M${x + 86} ${y + 25}l3 3 6-7`} className="text-signal" strokeWidth="1.5" />
+            ) : (
+              <circle cx={x + 92} cy={y + 26} r="3" className="text-muted-foreground/50" />
+            )}
           </g>
         );
       })}
-      {/* flag input */}
-      <path d="M46 152H226V170H46Z" strokeWidth="1.2" />
-      <Label x={52} y={164} tone="text-signal" size={8}>
-        {"GCTU{fl4g_c4ptur3d}"}
+      <path d="M274 78v114" className="text-foreground/15" />
+      <Label x={288} y={85} size={10} tone="text-foreground">
+        RANKINGS
       </Label>
-      <path d="M232 152H252V170H232Z" className="text-primary" strokeWidth="1.3" />
-      <path d="M238 161h9m-3-3 3 3-3 3" className="text-primary" />
-      {/* leaderboard */}
-      <path d="M248 54V140" strokeWidth="0.8" opacity="0.5" />
-      <Label x={256} y={62} tone="text-foreground/80" size={8}>
-        SCOREBOARD
-      </Label>
-      {[86, 70, 52, 38].map((w, i) => (
+      {[86, 64, 45].map((w, i) => (
         <g key={w}>
-          <Label x={256} y={80 + i * 16} size={8}>{`#${i + 1}`}</Label>
-          <path
-            d={`M270 ${77 + i * 16}H${270 + w * 0.5}`}
-            strokeWidth="4"
-            className={i === 0 ? "text-primary" : undefined}
-            opacity={i === 0 ? 1 : 0.45}
+          <Label
+            x={288}
+            y={109 + i * 27}
+            size={10}
+            tone={i === 0 ? "text-primary" : "text-muted-foreground"}
+          >{`0${i + 1}`}</Label>
+          <rect
+            x="312"
+            y={101 + i * 27}
+            width={w}
+            height="5"
+            rx="1"
+            className={i === 0 ? "fill-primary" : "fill-data/45"}
+            stroke="none"
           />
+          <path d={`M312 ${112 + i * 27}h${w * 0.6}`} className="text-foreground/20" />
         </g>
       ))}
+      <rect
+        x="40"
+        y="210"
+        width="358"
+        height="23"
+        rx="3"
+        className="fill-signal/5 stroke-signal/25"
+      />
+      <Label x={49} y={225} size={10} tone="text-signal">
+        {"GCTU{fl4g_c4ptur3d}"}
+      </Label>
+      <Label x={387} y={225} size={9} tone="text-signal" anchor="end">
+        ACCEPTED ✓
+      </Label>
     </>
   );
 }
 
-function ScannerSketch() {
+function ScannerStudy() {
   const rows = [
-    ["22/tcp", "open", "ssh", false],
-    ["80/tcp", "open", "http", false],
-    ["443/tcp", "open", "https", false],
-    ["3306/tcp", "open", "mysql", true],
-    ["8080/tcp", "filtered", "proxy", false],
-  ] as const;
+    { port: "22", service: "ssh", state: "open" },
+    { port: "80", service: "http", state: "open" },
+    { port: "443", service: "https", state: "open" },
+    { port: "3306", service: "mysql", state: "exposed" },
+  ];
   return (
     <>
-      <Label x={80} y={38}>
-        ~/scanner — python
+      <Label x={40} y={85} size={9} tone="text-signal">
+        $ scan --target 10.0.0.0/24
       </Label>
-      <Label x={46} y={60} tone="text-signal" size={8}>
-        $ python scan.py --target 10.0.0.0/24
+      <path d="M40 96h220" className="text-foreground/15" />
+      <Label x={40} y={112} size={9}>
+        PORT
       </Label>
-      <Label x={46} y={74} size={8}>
-        PORT STATE SERVICE
+      <Label x={102} y={112} size={9}>
+        SERVICE
       </Label>
-      {rows.map(([port, state, svc, risk], i) => (
-        <g key={port}>
-          <Label
-            x={46}
-            y={90 + i * 14}
-            tone={risk ? "text-primary" : "text-foreground/80"}
-            size={8}
-          >
-            {`${port.padEnd(11)} ${state.padEnd(10)} ${svc}`}
+      <Label x={183} y={112} size={9}>
+        STATE
+      </Label>
+      {rows.map((row, i) => (
+        <g key={row.port}>
+          {i === 3 && (
+            <rect
+              x="35"
+              y="173"
+              width="225"
+              height="22"
+              rx="2"
+              className="fill-primary/10 stroke-primary/50"
+            />
+          )}
+          <Label x={40} y={132 + i * 19} tone={i === 3 ? "text-primary" : "text-foreground/85"}>
+            {row.port}
+          </Label>
+          <Label x={102} y={132 + i * 19} tone={i === 3 ? "text-primary" : "text-foreground/85"}>
+            {row.service}
+          </Label>
+          <Label x={183} y={132 + i * 19} tone={i === 3 ? "text-primary" : "text-signal"}>
+            {row.state}
           </Label>
         </g>
       ))}
-      <path d="M42 124H200V136H42Z" className="text-primary" strokeWidth="1.3" />
-      <Label x={46} y={174} tone="text-signal" size={8}>
-        ✓ 254 hosts · 3 findings
+      <path d="M274 78v153" className="text-foreground/15" />
+      <Label x={290} y={85} size={9}>
+        HOST TOPOLOGY
       </Label>
-      {/* network sketch */}
-      <g className="text-data">
-        <circle cx="270" cy="84" r="12" strokeWidth="1.3" />
-        <path d="M264 84h12M270 78v12" />
-        {[
-          [232, 130],
-          [270, 140],
-          [308, 128],
-        ].map(([cx, cy]) => (
-          <g key={cx}>
-            <path d={`M270 96L${cx} ${(cy ?? 0) - 9}`} strokeDasharray="3 3" />
-            <path d={`M${(cx ?? 0) - 9} ${(cy ?? 0) - 7}h18v14h-18z`} strokeWidth="1.2" />
-          </g>
-        ))}
+      <g className="text-data/60" strokeWidth="1.1">
+        <path d="M344 120v20h-41v17m41-17h41v17m-41-17v46" strokeDasharray="3 4" />
+        <rect
+          x="328"
+          y="101"
+          width="32"
+          height="20"
+          rx="3"
+          className="fill-data/5 stroke-data/65"
+        />
+        <path d="M334 107h20m-20 6h12" />
+        <rect x="291" y="159" width="24" height="17" rx="2" />
+        <rect x="373" y="159" width="24" height="17" rx="2" />
+        <path d="M296 181h14m68 0h14" />
       </g>
-      <circle cx="230" cy="130" r="14" className="text-primary" strokeWidth="1.4" />
+      <g className="text-primary">
+        <rect x="328" y="188" width="32" height="23" rx="3" className="fill-primary/10" />
+        <path d="M334 196h20m-20 7h12" />
+        <circle cx="364" cy="188" r="5" className="fill-background" />
+        <path d="M364 185v3m0 2v.1" />
+      </g>
+      <Label x={40} y={222} size={9} tone="text-signal">
+        ✓ Scan complete
+      </Label>
+      <Label x={260} y={222} size={9} anchor="end">
+        Review exposed service →
+      </Label>
     </>
   );
 }
 
-function SiemSketch() {
-  const bars = [20, 28, 18, 34, 26, 30, 22, 64, 30, 24];
+function SiemStudy() {
+  const bars = [15, 24, 18, 32, 24, 27, 40, 76, 35, 23, 19, 28];
   return (
     <>
-      <Label x={80} y={38}>
-        siem / threat-hunting
+      <Label x={40} y={85} size={10} tone="text-foreground">
+        Event activity
       </Label>
-      <Label x={46} y={60} tone="text-foreground/80" size={8}>
-        EVENTS / HOUR
+      <Label x={256} y={85} size={9} anchor="end">
+        24 HOURS
       </Label>
-      <path d="M46 132H210" strokeWidth="1" opacity="0.6" />
-      {bars.map((h, i) => (
-        <path
+      {[112, 137, 162].map((y) => (
+        <path key={y} d={`M40 ${y}h216`} className="text-foreground/10" strokeDasharray="2 4" />
+      ))}
+      <rect x="167" y="98" width="25" height="90" rx="2" className="fill-primary/5" stroke="none" />
+      {bars.map((height, i) => (
+        <rect
           key={i}
-          d={`M${54 + i * 15} 132V${132 - h}`}
-          strokeWidth="7"
-          className={h > 50 ? "text-primary" : "text-data"}
-          opacity={h > 50 ? 1 : 0.6}
+          x={46 + i * 17}
+          y={185 - height}
+          width="7"
+          height={height}
+          rx="1"
+          className={i === 7 ? "fill-primary" : "fill-data/55"}
+          stroke="none"
         />
       ))}
       <path
-        d="M46 116C70 112 90 104 110 110S150 100 162 74 190 106 210 100"
-        className="text-signal"
+        d="M40 188h216M43 169l17-7 17 6 17-17 17 6 17-10 17 2 17-19 17-34 17 49 17 9 17-7 17 5"
+        className="text-signal/85"
         strokeWidth="1.3"
       />
-      {/* query bar */}
-      <path d="M46 146H210V162H46Z" strokeWidth="1.1" />
-      <Label x={52} y={157} tone="text-signal" size={8}>
-        index=fw action=blocked | stats
+      <circle cx="179" cy="96" r="3" className="fill-background text-primary" strokeWidth="1.5" />
+      <Label x={40} y={202} size={9}>
+        00:00
       </Label>
-      {/* alerts list */}
-      <path d="M222 54V172" strokeWidth="0.8" opacity="0.5" />
-      <Label x={230} y={62} tone="text-foreground/80" size={8}>
-        ALERTS
+      <Label x={256} y={202} size={9} anchor="end">
+        23:59
+      </Label>
+      <path d="M274 78v126" className="text-foreground/15" />
+      <Label x={289} y={85} size={10} tone="text-foreground">
+        ALERT QUEUE
       </Label>
       {[
-        ["HIGH", "brute force", "text-primary"],
-        ["MED", "port sweep", "text-data"],
-        ["LOW", "geo login", "text-signal"],
-      ].map(([sev, name, tone], i) => (
-        <g key={sev} className={tone}>
-          <path
-            d={`M230 ${72 + i * 26}h88v20h-88z`}
-            strokeWidth="1.1"
-            fill="currentColor"
-            fillOpacity={0.08}
+        { severity: "HIGH", label: "Brute force", tone: "text-primary" },
+        { severity: "MED", label: "Port sweep", tone: "text-data" },
+        { severity: "LOW", label: "Geo login", tone: "text-signal" },
+      ].map((alert, i) => (
+        <g key={alert.severity}>
+          <rect
+            x="287"
+            y={99 + i * 33}
+            width="112"
+            height="28"
+            rx="3"
+            className="fill-secondary/50 stroke-foreground/10"
           />
-          <Label x={236} y={84 + i * 26} tone={tone} size={8}>{`${sev} · ${name}`}</Label>
+          <path d={`M287 ${104 + i * 33}v18`} className={alert.tone} strokeWidth="2" />
+          <Label x={296} y={111 + i * 33} size={8} tone={alert.tone}>
+            {alert.severity}
+          </Label>
+          <Label x={296} y={121 + i * 33} size={9} tone="text-foreground/85">
+            {alert.label}
+          </Label>
         </g>
       ))}
+      <rect
+        x="40"
+        y="215"
+        width="359"
+        height="18"
+        rx="2"
+        className="fill-signal/5 stroke-signal/20"
+      />
+      <Label x={47} y={227} size={9} tone="text-signal">
+        › index=fw action=blocked | stats count
+      </Label>
     </>
   );
 }

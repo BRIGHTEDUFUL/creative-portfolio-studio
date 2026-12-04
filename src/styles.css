@@ -443,12 +443,22 @@
   background:
     radial-gradient(
         circle at 1px 1px,
-        color-mix(in oklab, var(--foreground) 9%, transparent) 1px,
+        color-mix(in oklab, var(--foreground) 7%, transparent) 0.7px,
         transparent 0
       )
-      0 0 / 14px 14px,
+      0 0 / 16px 16px,
     var(--card);
-  box-shadow: inset 0 -30px 40px -30px color-mix(in oklab, var(--primary) 22%, transparent);
+  box-shadow: inset 0 -24px 40px -30px color-mix(in oklab, var(--data) 16%, transparent);
+}
+
+.project-study {
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .group:hover .project-study {
+    transform: translateY(-2px);
+  }
 }
 
 @utility font-sketch {
