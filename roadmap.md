@@ -14,3 +14,9 @@
 - [x] Verify all three drawings, scanner highlight, and phone layouts.
 - [x] Redraw the three projects as detailed, layered interface studies with crisp data marks and restrained sketch accents.
 - [x] Verify updated graphics on desktop and phones, including hover and reduced motion.
+
+## Light mode
+
+- [ ] Approve the light-mode design plan.
+- [ ] Add coordinated light and dark themes with a persistent header toggle.
+- [ ] Verify both themes, portrait treatment, project graphics, accessibility, and phone layouts.
