@@ -8,7 +8,14 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  readSavedTheme,
+  THEME_BOOTSTRAP,
+  THEME_STORAGE_KEY,
+  ThemeContext,
+  type PortfolioTheme,
+} from "../lib/theme";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -120,8 +127,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark" data-theme="dark" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
         <HeadContent />
       </head>
       <body>
@@ -134,12 +142,39 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const [theme, setTheme] = useState<PortfolioTheme>("dark");
+  useEffect(() => {
+    try {
+      setTheme(readSavedTheme(window.localStorage));
+    } catch {
+      /* storage unavailable */
+    }
+  }, []);
+  const toggleTheme = useCallback(() => {
+    setTheme((current) => {
+      const next: PortfolioTheme = current === "dark" ? "light" : "dark";
+      const root = document.documentElement;
+      root.classList.add("theme-transition");
+      root.classList.toggle("dark", next === "dark");
+      root.dataset["theme"] = next;
+      window.setTimeout(() => root.classList.remove("theme-transition"), 320);
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch {
+        /* storage unavailable */
+      }
+      return next;
+    });
+  }, []);
+  const themeValue = useMemo(() => ({ theme, toggleTheme }), [theme, toggleTheme]);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
-      <Toaster theme="dark" position="bottom-right" />
-    </QueryClientProvider>
+    <ThemeContext.Provider value={themeValue}>
+      <QueryClientProvider client={queryClient}>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+        <Toaster theme={theme} position="bottom-right" />
+      </QueryClientProvider>
+    </ThemeContext.Provider>
   );
 }

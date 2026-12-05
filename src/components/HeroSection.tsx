@@ -32,7 +32,7 @@ function ExpertiseBadge() {
 
 export function HeroSection() {
   return (
-    <section id="home" className="relative overflow-hidden pt-20">
+    <section id="home" className="cinematic-dark relative overflow-hidden pt-20">
       <h1 className="pointer-events-none absolute inset-x-0 top-20 z-20 flex items-start justify-between gap-4 px-5 font-display leading-none text-[clamp(52px,calc((100vw-50px)/4.9),80px)] sm:px-8 sm:text-[92px] md:top-36 md:text-[clamp(70px,calc((100vw-428px)/4.9),128px)] lg:text-[clamp(90px,calc((100vw-518px)/4.9),165px)] xl:text-[clamp(120px,calc((100vw-578px)/4.9),200px)]">
         <span className="hero-name hero-name-left-enter block text-left">{PROFILE.firstName}</span>
         <span className="hero-name hero-name-right-enter block text-right">{PROFILE.lastName}</span>

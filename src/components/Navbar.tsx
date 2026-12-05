@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, X, ArrowUpRight } from "@/components/portfolio-icons";
+import { Menu, X, ArrowUpRight, Sun, Moon } from "@/components/portfolio-icons";
 import { PROFILE } from "@/data/portfolio";
 import { Button } from "@/components/ui/button";
+import { usePortfolioTheme } from "@/lib/theme";
 
 const NAV_LINKS = [
   { label: "Expertise", hash: "security" },
@@ -14,6 +15,8 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const { theme, toggleTheme } = usePortfolioTheme();
+  const themeLabel = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
   useEffect(() => {
     function closeOnEscape(event: KeyboardEvent) {
       if (event.key === "Escape") setOpen(false);
@@ -77,6 +80,15 @@ export function Navbar() {
             <Link to="/contact">
               Get in touch <ArrowUpRight weight="duotone" />
             </Link>
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={themeLabel}
+            title={themeLabel}
+            onClick={toggleTheme}
+          >
+            {theme === "dark" ? <Sun weight="duotone" /> : <Moon weight="duotone" />}
           </Button>
           <Button
             variant="ghost"

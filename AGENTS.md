@@ -40,3 +40,4 @@ use the editor.
 - Project interface studies keep labels and data marks unfiltered, reserving sketch distortion for drafting accents so small-screen details remain crisp.
 - Keep the dedicated contact experience at /contact using ContactPage and shared profile details, so contact links and portfolio facts stay consistent.
 - Define hero entrance animations in the shared stylesheet and disable them under prefers-reduced-motion, so the cinematic composition remains accessible without motion.
+- Theme lives in semantic tokens (html[data-theme=light] overrides dark :root); the hero opts out via .cinematic-dark, so new sections must use tokens, not fixed colours.

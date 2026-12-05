@@ -17,6 +17,6 @@
 
 ## Light mode
 
-- [ ] Approve the light-mode design plan.
-- [ ] Add coordinated light and dark themes with a persistent header toggle.
-- [ ] Verify both themes, portrait treatment, project graphics, accessibility, and phone layouts.
+- [x] Approve the light-mode design plan.
+- [x] Add coordinated light and dark themes with a persistent header toggle.
+- [x] Verify both themes, portrait treatment, project graphics, accessibility, and phone layouts.
