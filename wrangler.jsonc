@@ -1,0 +1,5 @@
+{
+  // Cloudflare Workers config; the build merges this into dist/server/wrangler.json.
+  "name": "bright-eduful-portfolio",
+  "compatibility_flags": ["nodejs_compat"]
+}

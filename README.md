@@ -22,3 +22,13 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Deploying to Cloudflare Workers
+
+```sh
+bun install
+bun run build                       # outputs dist/ (worker + static assets)
+npx wrangler deploy --config dist/server/wrangler.json
+```
+
+Run `npx wrangler login` once first. Custom domains are added in the Cloudflare dashboard.
