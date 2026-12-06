@@ -80,9 +80,7 @@ export function ContactPage() {
 
             <div className="mt-10 grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-primary">
-                  Get in touch
-                </p>
+                <p className="eyebrow">Get in touch</p>
                 <h1 className="mt-4 max-w-2xl font-heading text-4xl font-bold leading-[1.05] text-foreground sm:text-6xl">
                   Let’s build & secure what’s next.
                 </h1>
@@ -112,24 +110,18 @@ export function ContactPage() {
                 </p>
               </div>
 
-              <div className="relative overflow-hidden border border-border/70 bg-card/45 p-5 sm:p-7">
-                <div
-                  aria-hidden="true"
-                  className="hero-grid pointer-events-none absolute inset-0 opacity-60"
-                />
+              <div className="relative border-t border-border/70 pt-8 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
                 <div className="relative">
                   <div className="flex items-center justify-between gap-4">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                      Direct contact
-                    </p>
+                    <p className="eyebrow">Direct contact</p>
                     <span className="hero-badge-mark grid h-11 w-10 place-items-center">
                       <Mail weight="duotone" className="h-6 w-6 text-primary" />
                     </span>
                   </div>
                   <h2 className="mt-4 font-heading text-2xl font-bold text-foreground">
-                    Choose how you’d like to connect.
+                    Let’s talk.
                   </h2>
-                  <div className="mt-6 space-y-3">
+                  <div className="mt-6 divide-y divide-border/70 border-y border-border/70">
                     {CONTACT_METHODS.map((method) => {
                       const Icon = method.icon;
                       return (
@@ -138,15 +130,18 @@ export function ContactPage() {
                           href={method.href}
                           target={method.external ? "_blank" : undefined}
                           rel={method.external ? "noreferrer" : undefined}
-                          className="group flex items-center gap-4 border border-border/70 bg-background/60 p-4 transition-colors hover:border-primary/50 hover:bg-accent"
+                          className="group flex min-h-24 items-center gap-4 px-2 py-5 transition-colors hover:bg-accent/60 active:bg-accent/60"
                         >
                           <Icon weight="duotone" className="h-6 w-6 shrink-0 text-primary" />
                           <span className="min-w-0 flex-1">
-                            <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                              {method.label} · {method.detail}
+                            <span className="block font-mono text-[10px] uppercase text-primary">
+                              {method.label}
                             </span>
                             <span className="mt-1 block break-all text-sm font-medium text-foreground">
                               {method.value}
+                            </span>
+                            <span className="mt-1 block text-xs text-muted-foreground">
+                              {method.detail}
                             </span>
                           </span>
                           <ArrowUpRight
@@ -162,9 +157,7 @@ export function ContactPage() {
             </div>
 
             <div className="mt-16 border-t border-border/70 pt-10 sm:mt-20">
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-primary">
-                Start a conversation
-              </p>
+              <p className="eyebrow">Start a conversation</p>
               <div className="mt-6 grid gap-px overflow-hidden border border-border/70 bg-border/70 md:grid-cols-3">
                 {CONVERSATION_TOPICS.map((topic) => (
                   <article key={topic.number} className="bg-background p-6">
@@ -180,7 +173,7 @@ export function ContactPage() {
               </div>
               <div className="mt-8 flex flex-col justify-between gap-4 border-t border-border/60 pt-6 sm:flex-row sm:items-center">
                 <p className="text-sm text-muted-foreground">
-                  Interested in working together? Tell Bright what you’re building.
+                  Tell me what you’re building—or what you need to protect.
                 </p>
                 <Button asChild variant="outline">
                   <a href={PROFILE.synthxosUrl} target="_blank" rel="noreferrer">

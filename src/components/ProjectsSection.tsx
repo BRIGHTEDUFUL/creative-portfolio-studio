@@ -14,9 +14,7 @@ export function ProjectsSection() {
           transition={{ duration: 0.6 }}
           className="mb-10"
         >
-          <p className="eyebrow">
-            Selected Security Work
-          </p>
+          <p className="eyebrow">Selected Security Work</p>
           <h2 className="mt-2 font-heading text-3xl font-bold text-foreground sm:text-5xl">
             Featured Projects
           </h2>
@@ -49,7 +47,7 @@ export function ProjectsSection() {
                       </span>
                     </div>
 
-                    <p className="font-mono mt-6 text-[11px] tracking-[0.15em] uppercase text-primary">
+                    <p className="font-mono mt-6 text-[11px] uppercase text-primary">
                       {project.category}
                     </p>
                     <h3 className="font-heading mt-2 text-2xl font-bold text-foreground">
@@ -64,7 +62,7 @@ export function ProjectsSection() {
                     {project.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="font-mono rounded-full bg-secondary px-3 py-1 text-[11px] text-foreground/85"
+                        className="font-mono rounded-sm border border-border/70 bg-secondary/60 px-2.5 py-1 text-[11px] text-foreground/85"
                       >
                         {tech}
                       </span>

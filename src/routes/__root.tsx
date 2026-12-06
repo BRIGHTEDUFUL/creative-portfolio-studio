@@ -20,6 +20,7 @@ import {
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "sonner";
+import { MotionConfig } from "framer-motion";
 
 function NotFoundComponent() {
   return (
@@ -171,8 +172,10 @@ function RootComponent() {
   return (
     <ThemeContext.Provider value={themeValue}>
       <QueryClientProvider client={queryClient}>
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
+        <MotionConfig reducedMotion="user">
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+        </MotionConfig>
         <Toaster theme={theme} position="bottom-right" />
       </QueryClientProvider>
     </ThemeContext.Provider>

@@ -20,3 +20,9 @@
 - [x] Approve the light-mode design plan.
 - [x] Add coordinated light and dark themes with a persistent header toggle.
 - [x] Verify both themes, portrait treatment, project graphics, accessibility, and phone layouts.
+
+## Final presentation refinement
+
+- [x] Simplify contact layout, align section labels, and refine project tags without changing portfolio facts.
+- [x] Apply reduced-motion preferences to section entrances and portrait interactions.
+- [x] Verify contact links, both themes, phone layouts, and reduced-motion behavior; leave hosting to the user.
