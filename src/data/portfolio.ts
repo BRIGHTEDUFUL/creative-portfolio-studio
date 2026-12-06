@@ -1,14 +1,11 @@
-import heroStudioAsset from "@/assets/bright-hero-studio-dark.png.asset.json";
-import patioAsset from "@/assets/bright-patio-portrait.png.asset.json";
-import portraitAsset from "@/assets/bright-portrait.png.asset.json";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import az900Asset from "@/assets/az900-cert.pdf.asset.json";
 import fortinetAsset from "@/assets/fortinet-cert.pdf.asset.json";
 
 export const ASSETS = {
-  heroPortrait: heroStudioAsset.url,
-  aboutPortrait: portraitAsset.url,
-  patioPortrait: patioAsset.url,
+  heroPortrait: "/images/bright-hero-studio-dark.png",
+  aboutPortrait: "/images/bright-portrait.png",
+  patioPortrait: "/images/bright-patio-portrait.png",
   resumePdf: resumeAsset.url,
   az900Pdf: az900Asset.url,
   fortinetPdf: fortinetAsset.url,

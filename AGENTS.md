@@ -42,3 +42,4 @@ use the editor.
 - Define hero entrance animations in the shared stylesheet and disable them under prefers-reduced-motion, so the cinematic composition remains accessible without motion.
 - Theme lives in semantic tokens (html[data-theme=light] overrides dark :root); the hero opts out via .cinematic-dark, so new sections must use tokens, not fixed colours.
 - Wrap routed content in MotionConfig with reducedMotion="user" and suppress CSS interaction transforms under reduced motion, so accessibility preferences also govern scroll and touch effects.
+- Visitor-facing photos live in public/images as real files, not platform asset pointers, so a self-hosted build serves them without the Lovable platform.
