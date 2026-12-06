@@ -7,6 +7,7 @@ export {
   BuildingsIcon as Buildings,
   CloudCheckIcon as CloudCheck,
   CrosshairIcon as Crosshair,
+  DownloadSimpleIcon as Download,
   EnvelopeSimpleIcon as Mail,
   FlagPennantIcon as Flag,
   GithubLogoIcon as Github,

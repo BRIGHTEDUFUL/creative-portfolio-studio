@@ -1,14 +1,8 @@
-import resumeAsset from "@/assets/resume.pdf.asset.json";
-import az900Asset from "@/assets/az900-cert.pdf.asset.json";
-import fortinetAsset from "@/assets/fortinet-cert.pdf.asset.json";
-
 export const ASSETS = {
-  heroPortrait: "/images/bright-hero-studio-dark.png",
-  aboutPortrait: "/images/bright-portrait.png",
-  patioPortrait: "/images/bright-patio-portrait.png",
-  resumePdf: resumeAsset.url,
-  az900Pdf: az900Asset.url,
-  fortinetPdf: fortinetAsset.url,
+  heroPortrait: "/assets/images/bright-hero-studio-dark.png",
+  aboutPortrait: "/assets/images/bright-portrait.png",
+  patioPortrait: "/assets/images/bright-patio-portrait.png",
+  resumePdf: "/assets/documents/bright-eduful-cv.pdf",
 } as const;
 
 export const PROFILE = {
@@ -146,14 +140,12 @@ export const CERTIFICATIONS = [
     issuer: "Fortinet",
     date: "Nov 2025 – Nov 2027",
     credentialId: "4257729190BE",
-    pdfUrl: fortinetAsset.url,
     featured: true,
   },
   {
     title: "Microsoft Certified: Azure Fundamentals (AZ-900)",
     issuer: "Microsoft",
     date: "Verified Credential",
-    pdfUrl: az900Asset.url,
     featured: true,
   },
   {

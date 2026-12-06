@@ -10,6 +10,7 @@ import {
 } from "@/components/portfolio-icons";
 import { PROFILE } from "@/data/portfolio";
 import { Button } from "@/components/ui/button";
+import { ResumeButton } from "@/components/ResumeButton";
 
 const CONTACT_METHODS = [
   {
@@ -103,6 +104,7 @@ export function ContactPage() {
                       <Phone weight="duotone" /> Call Bright
                     </a>
                   </Button>
+                  <ResumeButton />
                 </div>
                 <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
                   <MapPin weight="duotone" className="h-5 w-5 text-primary" />

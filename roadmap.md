@@ -26,3 +26,10 @@
 - [x] Simplify contact layout, align section labels, and refine project tags without changing portfolio facts.
 - [x] Apply reduced-motion preferences to section entrances and portrait interactions.
 - [x] Verify contact links, both themes, phone layouts, and reduced-motion behavior; leave hosting to the user.
+
+## Repository assets and professional CV
+
+- [ ] Package all three photos as real repository assets and update references.
+- [ ] Create and visually verify a professional, text-readable CV from portfolio facts.
+- [ ] Add CV downloads to the portfolio and contact page.
+- [ ] Verify photo requests, CV downloads, local file tracking, and tests; commit for Git sync.

@@ -32,3 +32,18 @@ npx wrangler deploy --config dist/server/wrangler.json
 ```
 
 Run `npx wrangler login` once first. Custom domains are added in the Cloudflare dashboard.
+
+## Photos and downloadable CV
+
+All three portfolio photos are real, tracked PNG files in `public/assets/images/`.
+The downloadable CV is a real PDF in `public/assets/documents/bright-eduful-cv.pdf`.
+These files ship with a clone and are served directly by Vite and the Cloudflare static-assets output; no Lovable storage connection is required.
+
+To update the CV after editing the portfolio facts (Python 3 and ReportLab are needed only for regeneration):
+
+```sh
+python -m pip install reportlab
+bun -e 'import {PROFILE, EXPERIENCES, PROJECTS, CERTIFICATIONS, CAPABILITIES} from "./src/data/portfolio.ts"; console.log(JSON.stringify({PROFILE, EXPERIENCES, PROJECTS, CERTIFICATIONS, CAPABILITIES}))' | python scripts/generate-cv.py
+```
+
+The CV uses selectable text, a single-column reading order, standard headings, and embedded fonts. Professional training is listed separately from employment. Tailor the summary and skills to each job before applying; no format can guarantee an applicant-tracking score.

@@ -8,6 +8,7 @@ import {
 } from "@/components/portfolio-icons";
 import { PROFILE } from "@/data/portfolio";
 import { Button } from "@/components/ui/button";
+import { ResumeButton } from "@/components/ResumeButton";
 
 export function ContactSection() {
   return (
@@ -55,6 +56,7 @@ export function ContactSection() {
               {PROFILE.location}
             </p>
             <div className="flex flex-wrap gap-3">
+              <ResumeButton />
               <Button asChild variant="outline" size="sm">
                 <a href={PROFILE.synthxosUrl} target="_blank" rel="noreferrer">
                   Synthxos <ArrowUpRight weight="duotone" />

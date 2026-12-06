@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, ShieldStar } from "@/components/portfolio-icons";
 import { ASSETS, CAPABILITIES, PROFILE } from "@/data/portfolio";
 import { Button } from "@/components/ui/button";
+import { ResumeButton } from "@/components/ResumeButton";
 
 function ExpertiseBadge() {
   return (
@@ -82,6 +83,7 @@ export function HeroSection() {
                 Let’s connect <ArrowUpRight weight="duotone" />
               </Link>
             </Button>
+            <ResumeButton />
             <Button asChild variant="link" className="text-muted-foreground">
               <a href="#experience">
                 Explore my experience <ArrowDown weight="duotone" />
@@ -109,11 +111,7 @@ export function HeroSection() {
                 Let’s connect <ArrowUpRight weight="duotone" />
               </Link>
             </Button>
-            <Button asChild variant="outline" className="h-11">
-              <a href="#experience">
-                Experience <ArrowDown weight="duotone" />
-              </a>
-            </Button>
+            <ResumeButton />
           </div>
         </div>
       </div>
